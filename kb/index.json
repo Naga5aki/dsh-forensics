@@ -1,0 +1,1070 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    "offline-method"
+  ],
+  "chunks": [
+    {
+      "id": "dfir-case-intake",
+      "source": "offline-method",
+      "file": "resources/skills/dfir/dfir-case-intake/SKILL.md",
+      "event": "取证方法",
+      "title": "建立案件与检材清单",
+      "section": "case",
+      "text": "将题目拆为题号、目标实体、预期值类型、时间范围和证据范围。绑定本地案件，再核对商业软件里的完整案件与设备 ID。记录原件路径、大小、SHA-256 和采集说明，缺失时区保留为未知。分段和差分盘交给 dfir-image-intake 先验完整性。",
+      "tools": [],
+      "artifacts": [
+        "case"
+      ]
+    },
+    {
+      "id": "dfir-lite-routing",
+      "source": "offline-method",
+      "file": "resources/skills/dfir/dfir-lite-routing/SKILL.md",
+      "event": "取证方法",
+      "title": "按检材类型选择工具与恢复路径",
+      "section": "case",
+      "text": "镜像先找已有解析结果和只读视图，应用问题优先核对设备与沙箱。流量按帧和流，内存按系统与符号，运行态问题才转派生仿真。每轮记录当前对象、缺口和下一项可区分假设的检查。失败后先读错误，换输入、方法或后端，避免无变化重试。",
+      "tools": [],
+      "artifacts": [
+        "case"
+      ]
+    },
+    {
+      "id": "dfir-triage",
+      "source": "offline-method",
+      "file": "resources/skills/dfir/dfir-triage/SKILL.md",
+      "event": "取证方法",
+      "title": "选择第一项能缩小范围的检查",
+      "section": "case",
+      "text": "先区分文件类型、采集方式和题目所问的内容层级。例如只问分区起始地址时读分区表即可，问某账户的活动先核对用户映射。优先做小范围只读检查，找到支持或反驳假设的原始位置后再扩大范围。",
+      "tools": [],
+      "artifacts": [
+        "case"
+      ]
+    },
+    {
+      "id": "dfir-kb-routing",
+      "source": "offline-method",
+      "file": "resources/skills/dfir/dfir-kb-routing/SKILL.md",
+      "event": "取证方法",
+      "title": "从本地方法库检索题型与定位依据",
+      "section": "case",
+      "text": "以格式、产物名和疑点组合查询，如 SQLite WAL 去重、E01 分段、PCAP 重传。检查返回的技能 ID、方法版本及输入前提，用本案记录重新计算。知识库仅提供方法，不能把示例、历史答案或相似文件名当作本案证据。",
+      "tools": [],
+      "artifacts": [
+        "case"
+      ]
+    },
+    {
+      "id": "dfir-question-answering",
+      "source": "offline-method",
+      "file": "resources/skills/dfir/dfir-question-answering/SKILL.md",
+      "event": "取证方法",
+      "title": "逐题判断答案和证据是否充足",
+      "section": "report",
+      "text": "先明确题意是原始值、显示值、计数还是推断。把答案与最小可复查记录绑定，填空保留前导零、大小写和题设精度。部分覆盖列下界，受阻列缺项和解锁条件。题目或输入变化后重新确认旧答案适用性。",
+      "tools": [],
+      "artifacts": [
+        "report"
+      ]
+    },
+    {
+      "id": "dfir-report",
+      "source": "offline-method",
+      "file": "resources/skills/dfir/dfir-report/SKILL.md",
+      "event": "取证方法",
+      "title": "导出答案表、证据链和未解项",
+      "section": "report",
+      "text": "按原题顺序整理题号、结论、来源、复核方法与未决原因。按检材单列采集信息和哈希，按产物列导出哈希。表中公式样式的原始字符串须按文本保留。导出后核对题号总数、重复项、缺题和每条引用能否打开。",
+      "tools": [],
+      "artifacts": [
+        "report"
+      ]
+    },
+    {
+      "id": "dfir-app-analysis",
+      "source": "offline-method",
+      "file": "resources/skills/dfir/dfir-app-analysis/SKILL.md",
+      "event": "取证方法",
+      "title": "确定移动应用数据目录与行为证据",
+      "section": "mobile",
+      "text": "从安装清单映射包名与用户，再核对安装来源、版本、最近更新和应用数据目录。检查实际沙箱中业务表与文件索引是否匹配，按消息 ID 连接附件，避免把缓存、样例及旧备份计入活跃业务记录。",
+      "tools": [],
+      "artifacts": [
+        "mobile"
+      ]
+    },
+    {
+      "id": "dfir-database-app",
+      "source": "offline-method",
+      "file": "resources/skills/dfir/dfir-database-app/SKILL.md",
+      "event": "取证方法",
+      "title": "在 SQLite 与 WAL 中核对业务记录",
+      "section": "mobile",
+      "text": "同时保留同一采集时点的主库、WAL 和已有 SHM 或 journal。在工作副本读取一致快照，先查表结构和类型，再限定目标列与主键。对比 DISTINCT 之前和之后的数量，检查关联造成的重复行。仅 WAL 残片无法单独证明已经提交。",
+      "tools": [
+        "dfir_sqlite"
+      ],
+      "artifacts": [
+        "mobile"
+      ]
+    },
+    {
+      "id": "dfir-emulation-boot",
+      "source": "offline-method",
+      "file": "resources/skills/dfir/dfir-emulation-boot/SKILL.md",
+      "event": "取证方法",
+      "title": "判断计算机镜像是否需要启动仿真",
+      "section": "vm",
+      "text": "先找离线可验证字段。遇到必须运行应用才能显示的派生结果，列出系统盘、数据盘、父盘、启动方式及隔离网络需求。通过 dfir-vm-simulation 做预检。无法保证来源只读时先停在预检阶段，保留失败原因与离线结果。",
+      "tools": [
+        "bootmagix.cli",
+        "vmware.control"
+      ],
+      "artifacts": [
+        "vm"
+      ]
+    },
+    {
+      "id": "dfir-encryption-stego",
+      "source": "offline-method",
+      "file": "resources/skills/dfir/dfir-encryption-stego/SKILL.md",
+      "event": "取证方法",
+      "title": "辨别压缩、加密标志与隐写载体",
+      "section": "media",
+      "text": "对比声明长度和真实长度，区分尾随数据、缩略图、资源段和加密容器。先检查元数据和结构校验结果。题面已提供可读导出时核对来源及完整性，未能读取的密文只记录可见标识与范围。",
+      "tools": [],
+      "artifacts": [
+        "media"
+      ]
+    },
+    {
+      "id": "dfir-linux-server",
+      "source": "offline-method",
+      "file": "resources/skills/dfir/dfir-linux-server/SKILL.md",
+      "event": "取证方法",
+      "title": "定位 Linux 服务、容器卷与业务日志",
+      "section": "host",
+      "text": "从服务单元、启动配置和日志路径重建实际数据根。Docker 按容器 ID、挂载源与目标区分 bind、命名卷和可写层，检查数据是否位于另一个采集分区。数据库备份和在线文件的生成时间分别报告。",
+      "tools": [],
+      "artifacts": [
+        "host"
+      ]
+    },
+    {
+      "id": "dfir-memory-volatility3",
+      "source": "offline-method",
+      "file": "resources/skills/dfir/dfir-memory-volatility3/SKILL.md",
+      "event": "取证方法",
+      "title": "用 LovelyMem 和 Volatility 复核内存镜像",
+      "section": "memory",
+      "text": "用 dfir_mcp get_case_context 核对 LovelyMem 当前镜像、代次、系统和权限，再查 list_starmem_plugins。仅提交 linux.info 或 windows.info，按 job_id 轮询 get_starmem_job。完成后按插件过滤 list_starmem_artifacts，用返回的 json_file 调 query_starmem_report，续页带 expected_sha256。在同一会话内，list_files 仅查 starmem 中与当前报告同名的文件，read_file 与 analyze_csv 可复核对应 JSON 和 CSV。核对来源标记、构建号、摘要和代次。将缓存命中、缺失字段、告警和 complete 分开记录。Linux 内核与 dfir_memory 的 banners.Banners 交叉核对。镜像不符时停用该通道，不自动卸载或清理。",
+      "tools": [
+        "lovelymem.mcp",
+        "vol"
+      ],
+      "artifacts": [
+        "memory"
+      ]
+    },
+    {
+      "id": "dfir-mobile",
+      "source": "offline-method",
+      "file": "resources/skills/dfir/dfir-mobile/SKILL.md",
+      "event": "取证方法",
+      "title": "区分手机备份、文件提取和应用解析结果",
+      "section": "mobile",
+      "text": "MYOS MCP 中先固定设备与用户，再按包名检索并核对原始来源。iOS 备份按 Manifest 记录的 domain 和 relativePath 映射文件，Android 区分个人资料与工作资料。备份缺项不代表原设备没有该文件。",
+      "tools": [
+        "myos.mcp"
+      ],
+      "artifacts": [
+        "mobile"
+      ]
+    },
+    {
+      "id": "dfir-pcap-tshark",
+      "source": "offline-method",
+      "file": "resources/skills/dfir/dfir-pcap-tshark/SKILL.md",
+      "event": "取证方法",
+      "title": "用 LovelySpark 和 tshark 核验离线 PCAP",
+      "section": "traffic",
+      "text": "先核对 LovelySpark MCP 当前捕获文件与时间范围，选定协议、会话方向和最小事务。用 tshark 对同一帧单独提取字段，重传按序列区间排除。对象哈希注明传输编码、内容解码和缺片情况，不能将截断导出当完整文件。",
+      "tools": [
+        "lovelyspark.mcp",
+        "tshark"
+      ],
+      "artifacts": [
+        "traffic"
+      ]
+    },
+    {
+      "id": "dfir-timeline",
+      "source": "offline-method",
+      "file": "resources/skills/dfir/dfir-timeline/SKILL.md",
+      "event": "取证方法",
+      "title": "统一多来源时间线并保留原始时间",
+      "section": "host",
+      "text": "先判定纪元、秒或毫秒精度、时区和夏令时。记录原值、转换方法、UTC 与题目所需显示值。时钟偏差需用可识别的同一事件估计，精度相同且无法确定先后时列并列候选。访问时间与创建时间分列。",
+      "tools": [],
+      "artifacts": [
+        "host"
+      ]
+    },
+    {
+      "id": "dfir-windows-host",
+      "source": "offline-method",
+      "file": "resources/skills/dfir/dfir-windows-host/SKILL.md",
+      "event": "取证方法",
+      "title": "核验 Windows 用户、注册表及执行痕迹",
+      "section": "host",
+      "text": "用 ProfileList 将 SID 映射到用户目录，按 SYSTEM 的 Select 核对实际 ControlSet。核查 EVTX 事件记录号、登录会话和源字段。Amcache、Shimcache 的出现仅构成线索，需结合 Prefetch、执行日志或其他独立证据判断是否运行。",
+      "tools": [],
+      "artifacts": [
+        "host"
+      ]
+    },
+    {
+      "id": "dfir-wsl-mount",
+      "source": "offline-method",
+      "file": "resources/skills/dfir/dfir-wsl-mount/SKILL.md",
+      "event": "取证方法",
+      "title": "核对 WSL 只读镜像视图与卸载责任",
+      "section": "disk",
+      "text": "先确认卷对应的设备和挂载参数，区分只读文件系统与底层设备可写状态。NTFS 休眠或 ext 日志未回放时保留原状，改用无写解析器。只释放本任务创建且无依赖的视图，并记录卸载结果。",
+      "tools": [
+        "wsl"
+      ],
+      "artifacts": [
+        "disk"
+      ]
+    },
+    {
+      "id": "thunder-app-analysis",
+      "source": "offline-method",
+      "file": "resources/skills/dfir/thunder-app-analysis/SKILL.md",
+      "event": "取证方法",
+      "title": "核对弘连雷电 APP 分析任务与样本",
+      "section": "mobile",
+      "text": "先确认雷电当前版本、案件和 APK 哈希，使用返回的应用 ID 和任务 ID。按题意区分静态报告、动态报告和网络捕获，保留对应采集时间和权限范围。已导出结果可先在本案复核，不能据此推定实时服务已经接通。",
+      "tools": [
+        "thunder.cli"
+      ],
+      "artifacts": [
+        "mobile"
+      ]
+    },
+    {
+      "id": "thunder-app-dynamic-monitor",
+      "source": "offline-method",
+      "file": "resources/skills/dfir/thunder-app-dynamic-monitor/SKILL.md",
+      "event": "取证方法",
+      "title": "复核雷电动态监控事件与操作顺序",
+      "section": "mobile",
+      "text": "从已有监控记录按应用进程、用户操作和时间窗筛选。对照前后台状态与设备时间，区分系统广播、后台任务及用户触发行为。事件仅代表被观察调用，需关联结果状态判断是否生效。",
+      "tools": [
+        "thunder.cli"
+      ],
+      "artifacts": [
+        "mobile"
+      ]
+    },
+    {
+      "id": "thunder-app-network-capture",
+      "source": "offline-method",
+      "file": "resources/skills/dfir/thunder-app-network-capture/SKILL.md",
+      "event": "取证方法",
+      "title": "关联雷电应用网络捕获与应用进程",
+      "section": "traffic",
+      "text": "将采集设备、应用 UID、进程起止时间和捕获窗口对齐。按会话确认请求与响应，后台共享服务的连接不得直接归因于前台应用。只见加密元数据时给出可确认的端点及时间。",
+      "tools": [
+        "thunder.cli"
+      ],
+      "artifacts": [
+        "traffic"
+      ]
+    },
+    {
+      "id": "thunder-app-source-reverse",
+      "source": "offline-method",
+      "file": "resources/skills/dfir/thunder-app-source-reverse/SKILL.md",
+      "event": "取证方法",
+      "title": "从雷电导出定位应用代码与资源",
+      "section": "binary",
+      "text": "按包名和版本确认来源，再把资源 ID 映射到布局和处理函数。区分构建生成代码、第三方库和业务模块。通过交叉引用确认目标字符串在哪一条执行分支使用，单独出现不证明实际行为。",
+      "tools": [
+        "thunder.cli"
+      ],
+      "artifacts": [
+        "binary"
+      ]
+    },
+    {
+      "id": "thunder-app-static-analysis",
+      "source": "offline-method",
+      "file": "resources/skills/dfir/thunder-app-static-analysis/SKILL.md",
+      "event": "取证方法",
+      "title": "复核 APK 清单、签名和组件声明",
+      "section": "binary",
+      "text": "检查签名信息、包名、版本号、入口与组件清单。多 APK 安装时区分基础包和动态特性模块。把声明权限、系统实际授予与已观察调用分列，避免用权限列表代替行为证据。",
+      "tools": [
+        "thunder.cli"
+      ],
+      "artifacts": [
+        "binary"
+      ]
+    },
+    {
+      "id": "thunder-app-unpack",
+      "source": "offline-method",
+      "file": "resources/skills/dfir/thunder-app-unpack/SKILL.md",
+      "event": "取证方法",
+      "title": "检查雷电 APP 导出目录的完整性",
+      "section": "media",
+      "text": "记录原 APK、拆分包与派生导出的哈希。核对 ZIP 目录、DEX 序号、资源表和不同 ABI 的本机库。导出缺失、重名或无法校验时记录对应条目，跳过路径越界和符号链接。",
+      "tools": [
+        "thunder.cli"
+      ],
+      "artifacts": [
+        "media"
+      ]
+    },
+    {
+      "id": "competition-browser-persistence",
+      "source": "offline-method",
+      "file": "resources/skills/ctf/competition-browser-persistence/SKILL.md",
+      "event": "取证方法",
+      "title": "识别浏览器配置和持久化痕迹",
+      "section": "host",
+      "text": "按浏览器版本和配置目录核对扩展清单、策略、启动页及服务工作线程登记记录。将磁盘残留与启用状态分开。确认策略管理范围和本地修改时点，避免把云同步误当手动安装。",
+      "tools": [],
+      "artifacts": [
+        "host"
+      ]
+    },
+    {
+      "id": "competition-bundle-sourcemap-recovery",
+      "source": "offline-method",
+      "file": "resources/skills/ctf/competition-bundle-sourcemap-recovery/SKILL.md",
+      "event": "取证方法",
+      "title": "从离线前端包映射源文件与行号",
+      "section": "binary",
+      "text": "核对 bundle 的构建标识、sourceMappingURL 与已有 map 的 file 字段。只有 sourcesContent 或明确提供的对应源码才能支持原文还原。用相邻映射点核验生成列与源列，记录缺失模块。",
+      "tools": [],
+      "artifacts": [
+        "binary"
+      ]
+    },
+    {
+      "id": "competition-container-runtime",
+      "source": "offline-method",
+      "file": "resources/skills/ctf/competition-container-runtime/SKILL.md",
+      "event": "取证方法",
+      "title": "定位容器运行实例与数据卷",
+      "section": "host",
+      "text": "按容器 ID、镜像摘要、创建时间与命名空间区分重建前后的同名容器。合并镜像层时检查删除标记和覆盖规则，业务数据优先核对绑定卷及其宿主来源。",
+      "tools": [],
+      "artifacts": [
+        "host"
+      ]
+    },
+    {
+      "id": "competition-crypto-mobile",
+      "source": "offline-method",
+      "file": "resources/skills/ctf/competition-crypto-mobile/SKILL.md",
+      "event": "取证方法",
+      "title": "核对移动端加密容器元数据与可读范围",
+      "section": "mobile",
+      "text": "区分文件级加密、数据库级加密及应用编码。核对容器类型、应用版本、备份保护状态和可用的已解锁导出。将密文与可读派生物分别登记，避免从高熵片段推断具体算法。",
+      "tools": [],
+      "artifacts": [
+        "mobile"
+      ]
+    },
+    {
+      "id": "competition-file-parser-chain",
+      "source": "offline-method",
+      "file": "resources/skills/ctf/competition-file-parser-chain/SKILL.md",
+      "event": "取证方法",
+      "title": "核对嵌套容器与多解析器差异",
+      "section": "media",
+      "text": "逐层记录父对象、层内名称、偏移和尺寸。遇到扩展名与结构不符时，用两个只读解析器校验头尾、目录和校验码。仅某个解析器产生的条目需标明解释条件。",
+      "tools": [],
+      "artifacts": [
+        "media"
+      ]
+    },
+    {
+      "id": "competition-firmware-layout",
+      "source": "offline-method",
+      "file": "resources/skills/ctf/competition-firmware-layout/SKILL.md",
+      "event": "取证方法",
+      "title": "定位固件镜像分区与文件系统边界",
+      "section": "binary",
+      "text": "对照镜像头、分区表和已有设备布局说明。核验长度、对齐、重叠和冗余槽位，记录实际解析的槽位与版本。签名区、填充区及压缩后的文件系统分别登记。",
+      "tools": [],
+      "artifacts": [
+        "binary"
+      ]
+    },
+    {
+      "id": "competition-forensic-timeline",
+      "source": "offline-method",
+      "file": "resources/skills/ctf/competition-forensic-timeline/SKILL.md",
+      "event": "取证方法",
+      "title": "把跨设备证据合成可核验时间线",
+      "section": "host",
+      "text": "选两端都可确认的交易或文件事件估计偏移。保留每条来源自身的时间精度，排序时标注明显漂移和并列区间。复查缓存写入时间与真实业务发生时间的差别。",
+      "tools": [],
+      "artifacts": [
+        "host"
+      ]
+    },
+    {
+      "id": "competition-identity-windows",
+      "source": "offline-method",
+      "file": "resources/skills/ctf/competition-identity-windows/SKILL.md",
+      "event": "取证方法",
+      "title": "复核 Windows 身份、登录与会话范围",
+      "section": "host",
+      "text": "先区分本机、域与服务账户。以 SID、登录 ID、主机和启动周期关联事件，分别统计交互、服务及网络登录。检查成功和退出记录的缺失范围，不把登录失败事件当活跃会话。",
+      "tools": [],
+      "artifacts": [
+        "host"
+      ]
+    },
+    {
+      "id": "competition-ios-runtime",
+      "source": "offline-method",
+      "file": "resources/skills/ctf/competition-ios-runtime/SKILL.md",
+      "event": "取证方法",
+      "title": "核验 iOS 应用容器与运行痕迹",
+      "section": "mobile",
+      "text": "使用采集时的容器映射核对 bundle 标识，区分 App Group、应用数据和备份快照。结合系统使用记录及应用数据库时间判断活动，避免用文件最新修改时间推断最后前台运行。",
+      "tools": [],
+      "artifacts": [
+        "mobile"
+      ]
+    },
+    {
+      "id": "competition-mailbox-abuse",
+      "source": "offline-method",
+      "file": "resources/skills/ctf/competition-mailbox-abuse/SKILL.md",
+      "event": "取证方法",
+      "title": "核验邮箱规则与邮件投递审计",
+      "section": "audit",
+      "text": "按规则 ID、邮箱、修改者和生效时间检查规则变更。用 Message-ID、收件人和投递事件核实实际转发或删除结果，区分邮箱副本、管理操作及投递重试。",
+      "tools": [],
+      "artifacts": [
+        "audit"
+      ]
+    },
+    {
+      "id": "competition-malware-config",
+      "source": "offline-method",
+      "file": "resources/skills/ctf/competition-malware-config/SKILL.md",
+      "event": "取证方法",
+      "title": "静态复核可疑样本的配置字段",
+      "section": "binary",
+      "text": "定位已有样本中的资源段、配置结构和读取函数。对照字段偏移、类型和默认值，区分嵌入样例与实际引用配置。仅在外部日志也能对应时声明该配置被使用。",
+      "tools": [],
+      "artifacts": [
+        "binary"
+      ]
+    },
+    {
+      "id": "competition-pcap-protocol",
+      "source": "offline-method",
+      "file": "resources/skills/ctf/competition-pcap-protocol/SKILL.md",
+      "event": "取证方法",
+      "title": "确定 PCAP 协议字段和完整交易次数",
+      "section": "traffic",
+      "text": "用同一协议的多次交易确认请求响应方向，再按流、事务号和服务端结果统计。时间相近的不同请求分别保留。只有部分会话可见时报告可验证下界及缺失方向。",
+      "tools": [],
+      "artifacts": [
+        "traffic"
+      ]
+    },
+    {
+      "id": "competition-runtime-routing",
+      "source": "offline-method",
+      "file": "resources/skills/ctf/competition-runtime-routing/SKILL.md",
+      "event": "取证方法",
+      "title": "选择静态证据或运行态复现路径",
+      "section": "case",
+      "text": "先判定目标字段是否已在文件、数据库或日志中保留。只有运行态计算才能得到时，记录初始状态、预期行为和最小复现步骤。仅在隔离派生环境观察，采集与原件分别登记。",
+      "tools": [],
+      "artifacts": [
+        "case"
+      ]
+    },
+    {
+      "id": "competition-stego-media",
+      "source": "offline-method",
+      "file": "resources/skills/ctf/competition-stego-media/SKILL.md",
+      "event": "取证方法",
+      "title": "核对图像和音视频中的异常数据层",
+      "section": "media",
+      "text": "对 PNG 检查块顺序与长度，对音视频核对轨道、附件、字幕和时间基。比较声明结束位置与文件实际长度。异常数据需用结构、校验或可重复解码说明含义，避免凭图像噪声判断。",
+      "tools": [],
+      "artifacts": [
+        "media"
+      ]
+    },
+    {
+      "id": "competition-supply-chain",
+      "source": "offline-method",
+      "file": "resources/skills/ctf/competition-supply-chain/SKILL.md",
+      "event": "取证方法",
+      "title": "核对软件依赖来源与发布链",
+      "section": "audit",
+      "text": "从锁文件、构建日志、制品摘要与签名核对最终使用版本。区分声明版本、解析版本和发布包中真正存在的组件。无法确认来源时列缺失的构建或签名记录。",
+      "tools": [],
+      "artifacts": [
+        "audit"
+      ]
+    },
+    {
+      "id": "competition-zip-archive",
+      "source": "offline-method",
+      "file": "resources/skills/ctf/competition-zip-archive/SKILL.md",
+      "event": "取证方法",
+      "title": "核验 ZIP 目录、重复条目与解压结果",
+      "section": "media",
+      "text": "将中央目录与本地文件头逐项对应，核对名称编码、尺寸和 CRC。标记同名覆盖、绝对路径及越界路径。限制嵌套深度与总展开量，导出时按条目序号区分版本。",
+      "tools": [],
+      "artifacts": [
+        "media"
+      ]
+    },
+    {
+      "id": "ctf-sandbox-orchestrator",
+      "source": "offline-method",
+      "file": "resources/skills/ctf/ctf-sandbox-orchestrator/SKILL.md",
+      "event": "取证方法",
+      "title": "安排离线竞赛附件的分析顺序",
+      "section": "case",
+      "text": "先按题号绑定附件和哈希，识别可复用的解析任务与只读结果。把复现操作安排在独立工作目录或本案 VM 中。每项任务交接已查范围、最小引用和仍缺的材料。",
+      "tools": [],
+      "artifacts": [
+        "case"
+      ]
+    },
+    {
+      "id": "apk-reverse",
+      "source": "offline-method",
+      "file": "resources/skills/reverse/apk-reverse/SKILL.md",
+      "event": "取证方法",
+      "title": "核对 APK 包名、版本与资源用途",
+      "section": "binary",
+      "text": "交叉查看 Manifest、签名证书、版本号、DEX 和资源表。对字符串引用沿调用点回溯到实际界面或业务模块。拆分 APK 缺失时列出无法解释的资源。",
+      "tools": [],
+      "artifacts": [
+        "binary"
+      ]
+    },
+    {
+      "id": "binary-diff",
+      "source": "offline-method",
+      "file": "resources/skills/reverse/binary-diff/SKILL.md",
+      "event": "取证方法",
+      "title": "比较两个二进制构建产物",
+      "section": "binary",
+      "text": "先区分签名、构建时间、重定位和调试符号差异。按函数、资源或节段匹配内容，记录各版本独立偏移和差异范围。无法建立稳定匹配时保留未对齐区域。",
+      "tools": [],
+      "artifacts": [
+        "binary"
+      ]
+    },
+    {
+      "id": "binary-ninja-reverse",
+      "source": "offline-method",
+      "file": "resources/skills/reverse/binary-ninja-reverse/SKILL.md",
+      "event": "取证方法",
+      "title": "用 Binary Ninja 导出核对静态函数",
+      "section": "binary",
+      "text": "从导出的函数列表和交叉引用锁定目标，按视图基址换算文件偏移。比较低级与高级中间表示，确认类型提升和常量折叠没有改变对字段的解释。",
+      "tools": [],
+      "artifacts": [
+        "binary"
+      ]
+    },
+    {
+      "id": "browser-extension-reverse",
+      "source": "offline-method",
+      "file": "resources/skills/reverse/browser-extension-reverse/SKILL.md",
+      "event": "取证方法",
+      "title": "核对浏览器扩展清单与本地存储",
+      "section": "binary",
+      "text": "按扩展 ID、版本、配置目录定位 manifest 和脚本。把声明权限、实际启用状态与存储记录分开。通过引用确定目标键由哪一组件写入，核对同步来源。",
+      "tools": [],
+      "artifacts": [
+        "binary"
+      ]
+    },
+    {
+      "id": "case-review",
+      "source": "offline-method",
+      "file": "resources/skills/reverse/case-review/SKILL.md",
+      "event": "取证方法",
+      "title": "复查证据完整性与矛盾结论",
+      "section": "report",
+      "text": "先确定结论依赖的最小字段，再反向核对证据归属、提取方式和记录标识。对冲突结果按时间、版本、范围和单位列差异，保留无法消解的候选值。",
+      "tools": [],
+      "artifacts": [
+        "report"
+      ]
+    },
+    {
+      "id": "ctf-sandbox",
+      "source": "offline-method",
+      "file": "resources/skills/reverse/ctf-sandbox/SKILL.md",
+      "event": "取证方法",
+      "title": "确定离线附件的处理环境",
+      "section": "case",
+      "text": "区分需解析的静态文件和已有运行记录。未知附件先核对类型及哈希，不执行其中脚本。需要动态观察时记录隔离环境和初始状态，所有写入落在派生位置。",
+      "tools": [],
+      "artifacts": [
+        "case"
+      ]
+    },
+    {
+      "id": "database-security",
+      "source": "offline-method",
+      "file": "resources/skills/reverse/database-security/SKILL.md",
+      "event": "取证方法",
+      "title": "复查数据库审计和访问结果",
+      "section": "audit",
+      "text": "按连接、事务号、用户映射和目标表过滤数据库审计。查询被记录不等于完成或返回指定内容。结合错误、提交及行版本确认影响，注意脱敏和日志截断。",
+      "tools": [],
+      "artifacts": [
+        "audit"
+      ]
+    },
+    {
+      "id": "diagram-generator",
+      "source": "offline-method",
+      "file": "resources/skills/reverse/diagram-generator/SKILL.md",
+      "event": "取证方法",
+      "title": "绘制主体、设备和事件关系图",
+      "section": "report",
+      "text": "节点按稳定标识命名，边标关系、时间窗及证据引用。把推断关系与已验证关系分开，合并同名人物或设备前确认唯一键。交付图时附节点来源表。",
+      "tools": [],
+      "artifacts": [
+        "report"
+      ]
+    },
+    {
+      "id": "digital-forensics",
+      "source": "offline-method",
+      "file": "resources/skills/reverse/digital-forensics/SKILL.md",
+      "event": "取证方法",
+      "title": "选择数字取证证据来源和复核方式",
+      "section": "case",
+      "text": "判断题目要的是设备属性、原文件内容、历史行为还是运行复现。优先查看能直接回答该对象的最小原始记录，再用不同来源检查。缓存、缩略图和报告摘要应注明派生关系。",
+      "tools": [],
+      "artifacts": [
+        "case"
+      ]
+    },
+    {
+      "id": "docs-generator",
+      "source": "offline-method",
+      "file": "resources/skills/reverse/docs-generator/SKILL.md",
+      "event": "取证方法",
+      "title": "生成取证步骤说明与复核附录",
+      "section": "report",
+      "text": "为每种证据保留工具版本、输入标识、筛选表达式和输出定位。将过程中的不确定性与最终结论分段说明。只有复算所需的最小数据进入附录。",
+      "tools": [],
+      "artifacts": [
+        "report"
+      ]
+    },
+    {
+      "id": "dotnet-reverse",
+      "source": "offline-method",
+      "file": "resources/skills/reverse/dotnet-reverse/SKILL.md",
+      "event": "取证方法",
+      "title": "核对 .NET 程序程序集与托管资源",
+      "section": "binary",
+      "text": "从程序集名称、版本、MVID 和元数据 token 建立定位。反编译结果与 IL 指令、资源名或配置项交叉核对。泛型和异步状态机应追到对应原始方法。",
+      "tools": [],
+      "artifacts": [
+        "binary"
+      ]
+    },
+    {
+      "id": "email-security",
+      "source": "offline-method",
+      "file": "resources/skills/reverse/email-security/SKILL.md",
+      "event": "取证方法",
+      "title": "核验邮件头、正文与附件",
+      "section": "media",
+      "text": "以原始 EML 或邮箱条目为准，保留 Message-ID、可信邮件网关的 Received 顺序和时区。按 MIME 边界分别解码附件，记录内容传输编码及对象哈希。显示名无法单独证明发件身份。",
+      "tools": [],
+      "artifacts": [
+        "media"
+      ]
+    },
+    {
+      "id": "ghidra-reverse",
+      "source": "offline-method",
+      "file": "resources/skills/reverse/ghidra-reverse/SKILL.md",
+      "event": "取证方法",
+      "title": "用 Ghidra 导出核对地址与交叉引用",
+      "section": "binary",
+      "text": "先确认镜像基址、处理器和字节序。按内存块映射折算原文件偏移，记录函数入口与引用位置。未映射段和零填充段不能直接当原始文件内容。",
+      "tools": [],
+      "artifacts": [
+        "binary"
+      ]
+    },
+    {
+      "id": "go-rust-reverse",
+      "source": "offline-method",
+      "file": "resources/skills/reverse/go-rust-reverse/SKILL.md",
+      "event": "取证方法",
+      "title": "识别 Go 与 Rust 程序的构建信息",
+      "section": "binary",
+      "text": "查找构建元数据、模块路径、符号和版本标记。将运行时与标准库代码同实际业务方法分开。字符串可能按地址与长度引用，核对真实边界后再报告。",
+      "tools": [],
+      "artifacts": [
+        "binary"
+      ]
+    },
+    {
+      "id": "hardware-security",
+      "source": "offline-method",
+      "file": "resources/skills/reverse/hardware-security/SKILL.md",
+      "event": "取证方法",
+      "title": "核对设备标识和采集几何信息",
+      "section": "disk",
+      "text": "区分设备序列号、卷标识和分区 GUID，核对扇区大小与容量单位。对比硬件清单和镜像记录，记录缺失的芯片、分区或外接介质范围。",
+      "tools": [],
+      "artifacts": [
+        "disk"
+      ]
+    },
+    {
+      "id": "ida-reverse",
+      "source": "offline-method",
+      "file": "resources/skills/reverse/ida-reverse/SKILL.md",
+      "event": "取证方法",
+      "title": "核对 IDA 静态导出中的函数与资源",
+      "section": "binary",
+      "text": "从段表确定映像基址和 RVA，把函数地址换算回文件范围。将字符串引用及导入调用与邻近指令比对，区分跳板、库函数和目标业务代码。",
+      "tools": [],
+      "artifacts": [
+        "binary"
+      ]
+    },
+    {
+      "id": "js-reverse",
+      "source": "offline-method",
+      "file": "resources/skills/reverse/js-reverse/SKILL.md",
+      "event": "取证方法",
+      "title": "追踪 JavaScript 业务字段的读写位置",
+      "section": "binary",
+      "text": "在本地脚本中查找字段、格式化函数和持久化键。核对异步回调、默认值、版本及构建映射。只以原始代码与已采集数据解释结果，避免运行未知脚本。",
+      "tools": [],
+      "artifacts": [
+        "binary"
+      ]
+    },
+    {
+      "id": "macos-reverse",
+      "source": "offline-method",
+      "file": "resources/skills/reverse/macos-reverse/SKILL.md",
+      "event": "取证方法",
+      "title": "核验 macOS 应用包、架构与签名",
+      "section": "binary",
+      "text": "核对 Info.plist、bundle ID、代码签名及 Mach-O 架构切片。记录实际取用的切片和相对偏移。同名辅助程序应按签名及路径分开，避免串用不同架构地址。",
+      "tools": [],
+      "artifacts": [
+        "binary"
+      ]
+    },
+    {
+      "id": "malware-analysis",
+      "source": "offline-method",
+      "file": "resources/skills/reverse/malware-analysis/SKILL.md",
+      "event": "取证方法",
+      "title": "静态分析可疑样本与已采行为日志",
+      "section": "binary",
+      "text": "先记录可疑文件哈希、签名和真实格式，核对段布局与资源。将静态可见特征、已采运行事件和推断分别报告。字符串和导入项只能用于定位线索，不能证明行为发生。",
+      "tools": [],
+      "artifacts": [
+        "binary"
+      ]
+    },
+    {
+      "id": "mobile-reverse",
+      "source": "offline-method",
+      "file": "resources/skills/reverse/mobile-reverse/SKILL.md",
+      "event": "取证方法",
+      "title": "映射移动应用界面与持久化字段",
+      "section": "binary",
+      "text": "把界面标签、资源 ID、序列化字段和本地表列建立对应。确认版本、单位、空值和格式化规则，区分默认配置与用户保存值，最终回查本案业务记录。",
+      "tools": [],
+      "artifacts": [
+        "binary"
+      ]
+    },
+    {
+      "id": "protocol-reverse",
+      "source": "offline-method",
+      "file": "resources/skills/reverse/protocol-reverse/SKILL.md",
+      "event": "取证方法",
+      "title": "推断离线协议帧结构与字段含义",
+      "section": "traffic",
+      "text": "在多份已知类型的报文间比较稳定字段和变化字段，用长度、校验和、序列号验证假设。遇到可变长度或分片时保留原始字节范围，用一条未参与推断的样本复核。",
+      "tools": [],
+      "artifacts": [
+        "traffic"
+      ]
+    },
+    {
+      "id": "radare2",
+      "source": "offline-method",
+      "file": "resources/skills/reverse/radare2/SKILL.md",
+      "event": "取证方法",
+      "title": "核对 radare2 导出的节区和地址",
+      "section": "binary",
+      "text": "比对物理偏移、虚拟地址、加载基址与节区边界。核对字符串实际长度和相邻引用，保留原始字节表示。自动生成的函数边界应与指令流和符号相互验证。",
+      "tools": [],
+      "artifacts": [
+        "binary"
+      ]
+    },
+    {
+      "id": "dsl-vm-reverse",
+      "source": "offline-method",
+      "file": "resources/skills/reverse/dsl-vm-reverse/SKILL.md",
+      "event": "取证方法",
+      "title": "解释离线字节码与自定义虚拟机记录",
+      "section": "binary",
+      "text": "根据样本已提供的指令表、常量池和调试映射确定字节码边界。按地址追踪少量目标值，核对栈深度与跳转目标。未知指令保留原字节和未解释路径。",
+      "tools": [],
+      "artifacts": [
+        "binary"
+      ]
+    },
+    {
+      "id": "reverse-engineering",
+      "source": "offline-method",
+      "file": "resources/skills/reverse/reverse-engineering/SKILL.md",
+      "event": "取证方法",
+      "title": "对离线程序选择合适的静态分析路径",
+      "section": "binary",
+      "text": "从文件魔数、目标架构、托管元数据和资源表判断格式。问题涉及版本先查构建信息，涉及界面字段先查资源引用，涉及计算结果再沿数据流核对类型和边界。",
+      "tools": [],
+      "artifacts": [
+        "binary"
+      ]
+    },
+    {
+      "id": "reverse-skill-router",
+      "source": "offline-method",
+      "file": "resources/skills/reverse/reverse-skill-router/SKILL.md",
+      "event": "取证方法",
+      "title": "按格式区分 APK、原生程序和脚本",
+      "section": "case",
+      "text": "先核对文件头与容器目录，按目标选择 apk-reverse、dotnet-reverse、js-reverse 或 reverse-engineering。题目问真实使用记录时还需返回设备数据和日志，避免仅从代码推断用户行为。",
+      "tools": [],
+      "artifacts": [
+        "case"
+      ]
+    },
+    {
+      "id": "thick-client",
+      "source": "offline-method",
+      "file": "resources/skills/reverse/thick-client/SKILL.md",
+      "event": "取证方法",
+      "title": "复核桌面客户端缓存和配置",
+      "section": "host",
+      "text": "区分机器全局配置、每用户目录、便携版和安装包内默认值。用业务键关联缓存、日志和本地数据库，检查多账户切换及版本迁移，避免将陈旧缓存作为当前状态。",
+      "tools": [],
+      "artifacts": [
+        "host"
+      ]
+    },
+    {
+      "id": "threat-hunting",
+      "source": "offline-method",
+      "file": "resources/skills/reverse/threat-hunting/SKILL.md",
+      "event": "取证方法",
+      "title": "按已知事件回查受影响主机",
+      "section": "host",
+      "text": "从本案已有事件提取稳定特征，在授权日志集合内回查时间窗和主机。用账户、签名和业务记录排除正常活动，标注不存在日志覆盖的设备或时间段。",
+      "tools": [],
+      "artifacts": [
+        "host"
+      ]
+    },
+    {
+      "id": "threat-intelligence",
+      "source": "offline-method",
+      "file": "resources/skills/reverse/threat-intelligence/SKILL.md",
+      "event": "取证方法",
+      "title": "核对已有指标与本案证据",
+      "section": "report",
+      "text": "对域名、哈希和地址先规范化，再比对已有情报的来源、时间与置信度。公共基础设施和共享服务容易误归因，结合本案进程或流量证据确认。保留指标出现与结论归因的区别。",
+      "tools": [],
+      "artifacts": [
+        "report"
+      ]
+    },
+    {
+      "id": "windows-ad",
+      "source": "offline-method",
+      "file": "resources/skills/reverse/windows-ad/SKILL.md",
+      "event": "取证方法",
+      "title": "核对 Windows 域用户、组与主机归属",
+      "section": "host",
+      "text": "按域 SID、对象 SID 和历史时间核对账户及组成员变化。区分直接与嵌套成员，不能用当前目录快照推断过去权限。结合域控记录与目标主机登录事件复查。",
+      "tools": [],
+      "artifacts": [
+        "host"
+      ]
+    },
+    {
+      "id": "ctf-artifact-analysis",
+      "source": "offline-method",
+      "file": "resources/skills/methods/ctf-artifact-analysis/SKILL.md",
+      "event": "取证方法",
+      "title": "检查文件内容和导出边界",
+      "section": "media",
+      "text": "同一份附件可能同时出现在导出目录、压缩包和缩略图缓存。先给每个容器编号，再把题目里的对象定位到层级内的成员路径。记录容器偏移、成员长度和格式标志。",
+      "tools": [],
+      "artifacts": [
+        "media"
+      ]
+    },
+    {
+      "id": "ctf-evidence-handoff",
+      "source": "offline-method",
+      "file": "resources/skills/methods/ctf-evidence-handoff/SKILL.md",
+      "event": "取证方法",
+      "title": "整理可复核的逐题记录",
+      "section": "report",
+      "text": "先按题号列出本轮新增的证据。每行保留结论、证据编号、可重现的查找位置和一个可以推翻结论的观察条件。选项题同时记录选项文字，防止重新排版后字母错位。",
+      "tools": [],
+      "artifacts": [
+        "report"
+      ]
+    },
+    {
+      "id": "ctf-static-analysis",
+      "source": "offline-method",
+      "file": "resources/skills/methods/ctf-static-analysis/SKILL.md",
+      "event": "取证方法",
+      "title": "在不运行程序的条件下核对文件属性",
+      "section": "binary",
+      "text": "区分待分析文件、安装容器和容器里的主程序。先记录文件字节数、格式标志和解析器识别的类型，再从结构化字段确定架构、应用标识和版本。保留内部构建号与对外版本号的原始字符串。",
+      "tools": [],
+      "artifacts": [
+        "binary"
+      ]
+    },
+    {
+      "id": "ctf-trace-analysis",
+      "source": "offline-method",
+      "file": "resources/skills/methods/ctf-trace-analysis/SKILL.md",
+      "event": "取证方法",
+      "title": "按会话核对数据包与应用事件",
+      "section": "traffic",
+      "text": "先用 dfir_pcap 或 LovelySpark 查看离线 PCAP 的起止时间和捕获长度。取两条方向相反的报文，确认记录中谁发起会话、谁响应。为每个计数说明单位，例如帧、已完成请求或唯一对象。",
+      "tools": [],
+      "artifacts": [
+        "traffic"
+      ]
+    },
+    {
+      "id": "dfir-image-intake",
+      "source": "offline-method",
+      "file": "resources/skills/methods/dfir-image-intake/SKILL.md",
+      "event": "取证方法",
+      "title": "为镜像登记来源和磁盘布局",
+      "section": "disk",
+      "text": "从检材目录核对分段顺序、容器类型和物理文件大小。清点逻辑介质和分区，将每个偏移量按原单位记录，再核对起始扇区乘以扇区字节数是否等于起始字节。缺段时暂停并列出所缺范围。",
+      "tools": [],
+      "artifacts": [
+        "disk"
+      ]
+    },
+    {
+      "id": "dfir-parsed-result-review",
+      "source": "offline-method",
+      "file": "resources/skills/methods/dfir-parsed-result-review/SKILL.md",
+      "event": "取证方法",
+      "title": "核查超级取证大师 MYOS 的解析范围",
+      "section": "mobile",
+      "text": "复核前先记下产品案件号、检材编号、解析批次和完成状态。同一案件含多份检材时，先取指定检材的统计，再用一条可定位的源记录复核。应用总数、文件数和业务记录数各自单列。",
+      "tools": [
+        "myos.mcp"
+      ],
+      "artifacts": [
+        "mobile"
+      ]
+    },
+    {
+      "id": "sec-alert-adjudication",
+      "source": "offline-method",
+      "file": "resources/skills/methods/sec-alert-adjudication/SKILL.md",
+      "event": "取证方法",
+      "title": "对照告警与实际业务结果",
+      "section": "audit",
+      "text": "把告警拆成检测时间、关联对象、观察值和业务结果。建立按时间排序的短表，在同一设备或账户范围内找出相邻事件。系统计划任务和用户动作分开统计，注明日志留存的起止日期。",
+      "tools": [],
+      "artifacts": [
+        "audit"
+      ]
+    },
+    {
+      "id": "sec-control-change-review",
+      "source": "offline-method",
+      "file": "resources/skills/methods/sec-control-change-review/SKILL.md",
+      "event": "取证方法",
+      "title": "从已有配置副本核对变更生效时间",
+      "section": "audit",
+      "text": "给变更前后的配置副本分别编号。只比较与题目相关的字段，逐项记录旧值、新值、配置保存时间和哪些设备报告了实际生效。若字段继承自上级配置，先区分本地值和继承后的最终值。",
+      "tools": [],
+      "artifacts": [
+        "audit"
+      ]
+    },
+    {
+      "id": "dfir-vm-simulation",
+      "source": "offline-method",
+      "file": "resources/skills/vm/dfir-vm-simulation/SKILL.md",
+      "event": "取证方法",
+      "title": "从计算机镜像通过 BootMagix 火眼仿真建立 VMware 来宾",
+      "section": "vm",
+      "text": "先用 dfir_vm preflight 核对已登记镜像、火眼 Master 和 VMware，保留原账户，禁用联网与共享。directReadOnly 为 true 时核对绑定标识，复用已有仿真。需要确认原系统画面用 capture，挂起取图后恢复，遇到认证界面不可推断已登录。solve 在同一台隔离 VM 中启动已校验的取证盘，读原盘未加密区域。普通副本才按磁盘和分段顺序 create、start、status。任务中断先查 dfir_job，不重复创建。记录 VMX、来源、变化、关机和恢复状态。",
+      "tools": [
+        "bootmagix.cli",
+        "vmware.control"
+      ],
+      "artifacts": [
+        "vm"
+      ]
+    },
+    {
+      "id": "dfir-vm-solving",
+      "source": "offline-method",
+      "file": "resources/skills/vm/dfir-vm-solving/SKILL.md",
+      "event": "取证方法",
+      "title": "在 VMware 来宾截图、读取应用状态并回传证据",
+      "section": "vm",
+      "text": "用 dfir_vm solve 配合 background 和唯一 requestId，在 VMware 来宾采集并回传结果。partition 置 0 只查元数据，省略时由题面设备名选系统分区做 SHA-256。用 dfir_job 查进度和完整输出，dfir_guest last_screen 取画面，read_screen 按 vmId 和 jobId 核对已保存截图。遇到 authentication_prompt 停止输入，offline_verifier 是取证盘。当 reader 为 console-8x16，须保留 tesseractState。截图与 OCR 不作独立证据，模糊或矛盾的字段回看结构化记录。review_run 只复核已登记的回执。按题核对注册表、RDP 事件来源和租约、分区边界、休眠、阵列与静态摘要。自动候选需独立复核。普通副本如有来宾通道，可用 probe 确认身份，按白名单查证并校验回传文件。",
+      "tools": [
+        "vmware.control",
+        "vm.guest"
+      ],
+      "artifacts": [
+        "vm"
+      ]
+    }
+  ]
+}

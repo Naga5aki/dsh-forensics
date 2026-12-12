@@ -1,0 +1,61 @@
+{
+  "name": "dsh-forensics",
+  "version": "0.1.1",
+  "type": "module",
+  "description": "dsh-forensics 为 DeepSeek Harness 提供本地取证答题、证据复核、个人技能管理及火眼和 VMware 只读仿真。",
+  "license": "MIT",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./preset": "./lib/preset-entry.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "kb",
+    "resources",
+    "tools",
+    "cordis.patch.yml",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=24.10.0",
+    "dsh": ">=0.2.2-rc.5 <0.3.0"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "doctor": "node tools/doctor.mjs",
+    "check": "node test/release-check.mjs",
+    "test:host": "node test/host-smoke.mjs --exercise"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "digital-forensics",
+    "dfir",
+    "evidence",
+    "offline",
+    "windows"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Naga5aki/dsh-forensics.git"
+  },
+  "homepage": "https://github.com/Naga5aki/dsh-forensics#readme",
+  "bugs": {
+    "url": "https://github.com/Naga5aki/dsh-forensics/issues"
+  }
+}

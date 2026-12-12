@@ -1,0 +1,2426 @@
+[
+  {
+    "id": "dfir-case-intake",
+    "name": "dfir-case-intake",
+    "namespace": "dfir",
+    "tier": "core",
+    "domain": "case",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "建立案件与检材清单。将题目拆为题号、目标实体、预期值类型、时间范围和证据范围。",
+    "path": "resources/skills/dfir/dfir-case-intake/SKILL.md",
+    "sha256": "2d7a4cca5a740de2ffe41ae3530e16b5cd6c86062e240f188c1b099d3b17e2d4",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_triage",
+      "dfir_check"
+    ],
+    "title": "建立案件与检材清单"
+  },
+  {
+    "id": "dfir-lite-routing",
+    "name": "dfir-lite-routing",
+    "namespace": "dfir",
+    "tier": "core",
+    "domain": "case",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "按检材类型选择工具与恢复路径。镜像先找已有解析结果和只读视图，应用问题优先核对设备与沙箱。",
+    "path": "resources/skills/dfir/dfir-lite-routing/SKILL.md",
+    "sha256": "44f29ccef6e961bce738a5bacdc13afc057fade762d12d14a6941beda121a677",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_triage",
+      "dfir_check"
+    ],
+    "title": "按检材类型选择工具与恢复路径"
+  },
+  {
+    "id": "dfir-triage",
+    "name": "dfir-triage",
+    "namespace": "dfir",
+    "tier": "core",
+    "domain": "case",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "选择第一项能缩小范围的检查。先区分文件类型、采集方式和题目所问的内容层级。",
+    "path": "resources/skills/dfir/dfir-triage/SKILL.md",
+    "sha256": "42ce71b9c1ace0c82e41653ff07ea5e7ed084aec8d0ca35164bde915375991c8",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_triage",
+      "dfir_check"
+    ],
+    "title": "选择第一项能缩小范围的检查"
+  },
+  {
+    "id": "dfir-kb-routing",
+    "name": "dfir-kb-routing",
+    "namespace": "dfir",
+    "tier": "core",
+    "domain": "case",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "从本地方法库检索题型与定位依据。以格式、产物名和疑点组合查询，如 SQLite WAL 去重、E01 分段、PCAP 重传。",
+    "path": "resources/skills/dfir/dfir-kb-routing/SKILL.md",
+    "sha256": "d02ada774e51f9c09a59eb75e8e199ffb0cc43503aabfb9aace6ecac1f46f365",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_triage",
+      "dfir_check"
+    ],
+    "title": "从本地方法库检索题型与定位依据"
+  },
+  {
+    "id": "dfir-question-answering",
+    "name": "dfir-question-answering",
+    "namespace": "dfir",
+    "tier": "core",
+    "domain": "report",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "逐题判断答案和证据是否充足。先明确题意是原始值、显示值、计数还是推断。",
+    "path": "resources/skills/dfir/dfir-question-answering/SKILL.md",
+    "sha256": "7f99dfc1eb35ab6906458322c9d2eb1a7cd654646e1649a8c933f2cf330e240f",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_verify",
+      "dfir_report"
+    ],
+    "title": "逐题判断答案和证据是否充足"
+  },
+  {
+    "id": "dfir-report",
+    "name": "dfir-report",
+    "namespace": "dfir",
+    "tier": "core",
+    "domain": "report",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "导出答案表、证据链和未解项。按原题顺序整理题号、结论、来源、复核方法与未决原因。",
+    "path": "resources/skills/dfir/dfir-report/SKILL.md",
+    "sha256": "25d744d1b57929bc245e549e59fbbce39ab069bcb955087e384a2206c362dd24",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_verify",
+      "dfir_report"
+    ],
+    "title": "导出答案表、证据链和未解项"
+  },
+  {
+    "id": "dfir-app-analysis",
+    "name": "dfir-app-analysis",
+    "namespace": "dfir",
+    "tier": "on-demand-forensics",
+    "domain": "mobile",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "确定移动应用数据目录与行为证据。从安装清单映射包名与用户，再核对安装来源、版本、最近更新和应用数据目录。",
+    "path": "resources/skills/dfir/dfir-app-analysis/SKILL.md",
+    "sha256": "59f6770c2c73ea263ca2a57a9d0af11e1cc0fa96f27aad8e482260e3f23a22c4",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_sqlite",
+      "myos.mcp",
+      "thunder.cli"
+    ],
+    "title": "确定移动应用数据目录与行为证据"
+  },
+  {
+    "id": "dfir-database-app",
+    "name": "dfir-database-app",
+    "namespace": "dfir",
+    "tier": "on-demand-forensics",
+    "domain": "mobile",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "在 SQLite 与 WAL 中核对业务记录。同时保留同一采集时点的主库、WAL 和已有 SHM 或 journal。",
+    "path": "resources/skills/dfir/dfir-database-app/SKILL.md",
+    "sha256": "5f4c368ba81ded72a806f1c96e4a46ed21d953f0f7d8eb4cee415165f017e0aa",
+    "requiredCapabilities": [
+      "dfir_sqlite"
+    ],
+    "optionalCapabilities": [
+      "myos.mcp",
+      "thunder.cli"
+    ],
+    "title": "在 SQLite 与 WAL 中核对业务记录"
+  },
+  {
+    "id": "dfir-emulation-boot",
+    "name": "dfir-emulation-boot",
+    "namespace": "dfir",
+    "tier": "on-demand-forensics",
+    "domain": "vm",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "判断计算机镜像是否需要启动仿真。先找离线可验证字段。",
+    "path": "resources/skills/dfir/dfir-emulation-boot/SKILL.md",
+    "sha256": "8cc64d21034e7091ea79b50e41a7255f0300b638c74818472cbec4070a6424da",
+    "requiredCapabilities": [
+      "bootmagix.cli",
+      "vmware.control"
+    ],
+    "optionalCapabilities": [
+      "ocr",
+      "dfir_artifact"
+    ],
+    "title": "判断计算机镜像是否需要启动仿真"
+  },
+  {
+    "id": "dfir-encryption-stego",
+    "name": "dfir-encryption-stego",
+    "namespace": "dfir",
+    "tier": "on-demand-forensics",
+    "domain": "media",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "辨别压缩、加密标志与隐写载体。对比声明长度和真实长度，区分尾随数据、缩略图、资源段和加密容器。",
+    "path": "resources/skills/dfir/dfir-encryption-stego/SKILL.md",
+    "sha256": "f88df5171ac7c102068d48a5a4112f14c325fe76161f9ff62fade671513639d0",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_media",
+      "dfir_archive"
+    ],
+    "title": "辨别压缩、加密标志与隐写载体"
+  },
+  {
+    "id": "dfir-linux-server",
+    "name": "dfir-linux-server",
+    "namespace": "dfir",
+    "tier": "on-demand-forensics",
+    "domain": "host",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "定位 Linux 服务、容器卷与业务日志。从服务单元、启动配置和日志路径重建实际数据根。",
+    "path": "resources/skills/dfir/dfir-linux-server/SKILL.md",
+    "sha256": "b16924c53b867d2b02be09e890d1f98ca9eef7c5429b038c7cac724e923621b1",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "evtx",
+      "dfir_timeline"
+    ],
+    "title": "定位 Linux 服务、容器卷与业务日志"
+  },
+  {
+    "id": "dfir-memory-volatility3",
+    "name": "dfir-memory-volatility3",
+    "namespace": "dfir",
+    "tier": "on-demand-forensics",
+    "domain": "memory",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "用 LovelyMem 和 Volatility 复核内存镜像。用 dfir_mcp get_case_context 核对 LovelyMem 当前镜像、代次、系统和权限，再查 list_starmem_plugins。",
+    "path": "resources/skills/dfir/dfir-memory-volatility3/SKILL.md",
+    "sha256": "463cbebc50d3884e1f4689cf76d8825d4987a8f9c23609bb21b2f758dd89035f",
+    "requiredCapabilities": [
+      "lovelymem.mcp",
+      "vol"
+    ],
+    "optionalCapabilities": [
+      "memprocfs"
+    ],
+    "title": "用 LovelyMem 和 Volatility 复核内存镜像"
+  },
+  {
+    "id": "dfir-mobile",
+    "name": "dfir-mobile",
+    "namespace": "dfir",
+    "tier": "on-demand-forensics",
+    "domain": "mobile",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "区分手机备份、文件提取和应用解析结果。MYOS MCP 中先固定设备与用户，再按包名检索并核对原始来源。",
+    "path": "resources/skills/dfir/dfir-mobile/SKILL.md",
+    "sha256": "32229df969b2c6776fe489262cf0b9e83ae217721eda4e367d814d9ea536613b",
+    "requiredCapabilities": [
+      "myos.mcp"
+    ],
+    "optionalCapabilities": [
+      "dfir_sqlite",
+      "thunder.cli"
+    ],
+    "title": "区分手机备份、文件提取和应用解析结果"
+  },
+  {
+    "id": "dfir-pcap-tshark",
+    "name": "dfir-pcap-tshark",
+    "namespace": "dfir",
+    "tier": "on-demand-forensics",
+    "domain": "traffic",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "用 LovelySpark 和 tshark 核验离线 PCAP。先核对 LovelySpark MCP 当前捕获文件与时间范围，选定协议、会话方向和最小事务。",
+    "path": "resources/skills/dfir/dfir-pcap-tshark/SKILL.md",
+    "sha256": "1e073685921b0211145d210ac8a90a992947eccf1b6c0b3a0aca1fa4e7b674b7",
+    "requiredCapabilities": [
+      "lovelyspark.mcp",
+      "tshark"
+    ],
+    "optionalCapabilities": [
+      "capinfos"
+    ],
+    "title": "用 LovelySpark 和 tshark 核验离线 PCAP"
+  },
+  {
+    "id": "dfir-timeline",
+    "name": "dfir-timeline",
+    "namespace": "dfir",
+    "tier": "on-demand-forensics",
+    "domain": "host",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "统一多来源时间线并保留原始时间。先判定纪元、秒或毫秒精度、时区和夏令时。",
+    "path": "resources/skills/dfir/dfir-timeline/SKILL.md",
+    "sha256": "9197c2ce590dbd0a84d424b3d4749c9151767a7c673d61aeda3be8a961399b8a",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "evtx",
+      "dfir_timeline"
+    ],
+    "title": "统一多来源时间线并保留原始时间"
+  },
+  {
+    "id": "dfir-windows-host",
+    "name": "dfir-windows-host",
+    "namespace": "dfir",
+    "tier": "on-demand-forensics",
+    "domain": "host",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "核验 Windows 用户、注册表及执行痕迹。用 ProfileList 将 SID 映射到用户目录，按 SYSTEM 的 Select 核对实际 ControlSet。",
+    "path": "resources/skills/dfir/dfir-windows-host/SKILL.md",
+    "sha256": "a5828539611df78e40b6b2daa4f8b84c2ac006a63eccf5d0995d592613d1e9a8",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "evtx",
+      "dfir_timeline"
+    ],
+    "title": "核验 Windows 用户、注册表及执行痕迹"
+  },
+  {
+    "id": "dfir-wsl-mount",
+    "name": "dfir-wsl-mount",
+    "namespace": "dfir",
+    "tier": "on-demand-forensics",
+    "domain": "disk",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "核对 WSL 只读镜像视图与卸载责任。先确认卷对应的设备和挂载参数，区分只读文件系统与底层设备可写状态。",
+    "path": "resources/skills/dfir/dfir-wsl-mount/SKILL.md",
+    "sha256": "cae46ea0ae5aced5310ee9d7968ae6c804b7c33dee18a4dacee57e0978b5a5ee",
+    "requiredCapabilities": [
+      "wsl"
+    ],
+    "optionalCapabilities": [
+      "dfir_tools",
+      "honglian.cli",
+      "lovelycarve.cli"
+    ],
+    "title": "核对 WSL 只读镜像视图与卸载责任"
+  },
+  {
+    "id": "dfir-role-challenger",
+    "name": "dfir-role-challenger",
+    "namespace": "dfir",
+    "tier": "optional-role",
+    "domain": "report",
+    "disposition": "method-rewrite",
+    "autoDiscover": false,
+    "description": "对已有候选答案提出可检验反例。挑一个最可能改变结论的解释，例如同名设备、时区错位、重试或恢复记录。",
+    "path": "resources/skills/dfir/dfir-role-challenger/SKILL.md",
+    "sha256": "4441dd1a36e8424829d89d5766fa46c6c3af4bb8efb98952fff0fbcf3556be23",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_verify",
+      "dfir_report"
+    ],
+    "title": "对已有候选答案提出可检验反例"
+  },
+  {
+    "id": "dfir-role-checker",
+    "name": "dfir-role-checker",
+    "namespace": "dfir",
+    "tier": "optional-role",
+    "domain": "report",
+    "disposition": "method-rewrite",
+    "autoDiscover": false,
+    "description": "独立复核题目条件与来源引用。先按题面独立写出筛选、单位、时区和去重条件，再加载原始引用进行重算。",
+    "path": "resources/skills/dfir/dfir-role-checker/SKILL.md",
+    "sha256": "7386cec026012e022e71abcdf6c0d9c091ae4634182e9b5e28a39909655dedd0",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_verify",
+      "dfir_report"
+    ],
+    "title": "独立复核题目条件与来源引用"
+  },
+  {
+    "id": "dfir-role-lead",
+    "name": "dfir-role-lead",
+    "namespace": "dfir",
+    "tier": "optional-role",
+    "domain": "case",
+    "disposition": "method-rewrite",
+    "autoDiscover": false,
+    "description": "为多题安排检材范围和共享结果。把题目按检材与共同前置条件分组，优先完成可复用索引。",
+    "path": "resources/skills/dfir/dfir-role-lead/SKILL.md",
+    "sha256": "15656ffe424c3d45663f5235ed03c8dc2182d87aae4eb5e7307ad9e7d48b378b",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_triage",
+      "dfir_check"
+    ],
+    "title": "为多题安排检材范围和共享结果"
+  },
+  {
+    "id": "dfir-role-skill-proposer",
+    "name": "dfir-role-skill-proposer",
+    "namespace": "dfir",
+    "tier": "optional-role",
+    "domain": "report",
+    "disposition": "method-rewrite",
+    "autoDiscover": false,
+    "description": "从本案失败提炼可复用的方法建议。说明失败触发条件、此前错误判断、能复现差异的最小合成样本和替代做法。",
+    "path": "resources/skills/dfir/dfir-role-skill-proposer/SKILL.md",
+    "sha256": "e66684cceb93b977fb35277343dbbee15f68fc0f7230ec2f01bed0966dbb71c2",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_verify",
+      "dfir_report"
+    ],
+    "title": "从本案失败提炼可复用的方法建议"
+  },
+  {
+    "id": "dfir-role-wiki-maintainer",
+    "name": "dfir-role-wiki-maintainer",
+    "namespace": "dfir",
+    "tier": "optional-role",
+    "domain": "report",
+    "disposition": "method-rewrite",
+    "autoDiscover": false,
+    "description": "整理方法笔记并隔离历史答案。将观察归纳成输入前提、定位线索、判定条件和例外。",
+    "path": "resources/skills/dfir/dfir-role-wiki-maintainer/SKILL.md",
+    "sha256": "845f8d1093f2158c0b0e9eddc33e6b4c801aebe628f1ac465ec5762b359f3d51",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_verify",
+      "dfir_report"
+    ],
+    "title": "整理方法笔记并隔离历史答案"
+  },
+  {
+    "id": "dfir-role-worker",
+    "name": "dfir-role-worker",
+    "namespace": "dfir",
+    "tier": "optional-role",
+    "domain": "case",
+    "disposition": "method-rewrite",
+    "autoDiscover": false,
+    "description": "处理指定题组并交接可复核结果。按已绑定题组确认检材与软件实例，复用已验证的共享产物。",
+    "path": "resources/skills/dfir/dfir-role-worker/SKILL.md",
+    "sha256": "1259f5b7c6320d29860b89f91b9dbc5b028c1727c000cf6fd65216d0ed232fef",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_triage",
+      "dfir_check"
+    ],
+    "title": "处理指定题组并交接可复核结果"
+  },
+  {
+    "id": "dfir-role-writer",
+    "name": "dfir-role-writer",
+    "namespace": "dfir",
+    "tier": "optional-role",
+    "domain": "report",
+    "disposition": "method-rewrite",
+    "autoDiscover": false,
+    "description": "把取证记录改写成可重现题解。按目标、材料、关键筛选、实测结果、答案排列。",
+    "path": "resources/skills/dfir/dfir-role-writer/SKILL.md",
+    "sha256": "c0b187c8f5fb91972c713b2d9cf54116b2d7abbb9472b2a3f4f3e91d78e5c9d4",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_verify",
+      "dfir_report"
+    ],
+    "title": "把取证记录改写成可重现题解"
+  },
+  {
+    "id": "thunder-app-analysis",
+    "name": "thunder-app-analysis",
+    "namespace": "dfir",
+    "tier": "on-demand-forensics",
+    "domain": "mobile",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "核对弘连雷电 APP 分析任务与样本。先确认雷电当前版本、案件和 APK 哈希，使用返回的应用 ID 和任务 ID。",
+    "path": "resources/skills/dfir/thunder-app-analysis/SKILL.md",
+    "sha256": "290df70a5088a0cc3e7314920a070a0b24364b38b66547f316f62f01a2282d01",
+    "requiredCapabilities": [
+      "thunder.cli"
+    ],
+    "optionalCapabilities": [
+      "dfir_sqlite",
+      "myos.mcp"
+    ],
+    "title": "核对弘连雷电 APP 分析任务与样本"
+  },
+  {
+    "id": "thunder-app-dynamic-monitor",
+    "name": "thunder-app-dynamic-monitor",
+    "namespace": "dfir",
+    "tier": "on-demand-forensics",
+    "domain": "mobile",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "复核雷电动态监控事件与操作顺序。从已有监控记录按应用进程、用户操作和时间窗筛选。",
+    "path": "resources/skills/dfir/thunder-app-dynamic-monitor/SKILL.md",
+    "sha256": "a722f12d33c706dd2c0714e1c9f441b1428e320b6ed78cad872b1317f70ae22c",
+    "requiredCapabilities": [
+      "thunder.cli"
+    ],
+    "optionalCapabilities": [
+      "dfir_sqlite",
+      "myos.mcp"
+    ],
+    "title": "复核雷电动态监控事件与操作顺序"
+  },
+  {
+    "id": "thunder-app-frida-validation",
+    "name": "thunder-app-frida-validation",
+    "namespace": "dfir",
+    "tier": "on-demand-forensics",
+    "domain": "mobile",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "审阅已有应用运行跟踪记录。核对跟踪记录中的版本、进程、线程、时间戳和观察位置。",
+    "path": "resources/skills/dfir/thunder-app-frida-validation/SKILL.md",
+    "sha256": "8831d9aff77f16a2af1547e7b40a33ed80d17000898150335b693f064077229d",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_sqlite",
+      "myos.mcp",
+      "thunder.cli"
+    ],
+    "title": "审阅已有应用运行跟踪记录"
+  },
+  {
+    "id": "thunder-app-network-capture",
+    "name": "thunder-app-network-capture",
+    "namespace": "dfir",
+    "tier": "on-demand-forensics",
+    "domain": "traffic",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "关联雷电应用网络捕获与应用进程。将采集设备、应用 UID、进程起止时间和捕获窗口对齐。",
+    "path": "resources/skills/dfir/thunder-app-network-capture/SKILL.md",
+    "sha256": "3dc2b2a5c84890d7b016d30812192f381b88c4fbe3626c1d8d3d158bb646b9e9",
+    "requiredCapabilities": [
+      "thunder.cli"
+    ],
+    "optionalCapabilities": [
+      "tshark",
+      "capinfos",
+      "lovelyspark.mcp"
+    ],
+    "title": "关联雷电应用网络捕获与应用进程"
+  },
+  {
+    "id": "thunder-app-source-reverse",
+    "name": "thunder-app-source-reverse",
+    "namespace": "dfir",
+    "tier": "on-demand-forensics",
+    "domain": "binary",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "从雷电导出定位应用代码与资源。按包名和版本确认来源，再把资源 ID 映射到布局和处理函数。",
+    "path": "resources/skills/dfir/thunder-app-source-reverse/SKILL.md",
+    "sha256": "48b7c899b1d1cce2947af96ae653bb2f272539aa6f2c897f3b368680b44b6007",
+    "requiredCapabilities": [
+      "thunder.cli"
+    ],
+    "optionalCapabilities": [
+      "jadx",
+      "ghidra",
+      "ida",
+      "r2"
+    ],
+    "title": "从雷电导出定位应用代码与资源"
+  },
+  {
+    "id": "thunder-app-static-analysis",
+    "name": "thunder-app-static-analysis",
+    "namespace": "dfir",
+    "tier": "on-demand-forensics",
+    "domain": "binary",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "复核 APK 清单、签名和组件声明。检查签名信息、包名、版本号、入口与组件清单。",
+    "path": "resources/skills/dfir/thunder-app-static-analysis/SKILL.md",
+    "sha256": "3b7e96534249468fd54fa97d85cbd9caee4966c7dc404f7035ed7e70bdd2fe4b",
+    "requiredCapabilities": [
+      "thunder.cli"
+    ],
+    "optionalCapabilities": [
+      "jadx",
+      "ghidra",
+      "ida",
+      "r2"
+    ],
+    "title": "复核 APK 清单、签名和组件声明"
+  },
+  {
+    "id": "thunder-app-unpack",
+    "name": "thunder-app-unpack",
+    "namespace": "dfir",
+    "tier": "on-demand-forensics",
+    "domain": "media",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "检查雷电 APP 导出目录的完整性。记录原 APK、拆分包与派生导出的哈希。",
+    "path": "resources/skills/dfir/thunder-app-unpack/SKILL.md",
+    "sha256": "3480ac7f20518519ecfd7a047bbf562c0747ce2f912a2131f72d6a03f0418497",
+    "requiredCapabilities": [
+      "thunder.cli"
+    ],
+    "optionalCapabilities": [
+      "dfir_media",
+      "dfir_archive"
+    ],
+    "title": "检查雷电 APP 导出目录的完整性"
+  },
+  {
+    "id": "competition-ad-certificate-abuse",
+    "name": "competition-ad-certificate-abuse",
+    "namespace": "ctf",
+    "tier": "optional-lab",
+    "domain": "audit",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "复核目录服务证书签发与吊销记录。把证书序列号、签发者、模板版本与证书请求号对齐。",
+    "path": "resources/skills/ctf/competition-ad-certificate-abuse/SKILL.md",
+    "sha256": "1cc79f2a70763ee1df97c83912268171cbfa27e2ea350255599e68b99393600a",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_search",
+      "dfir_timeline"
+    ],
+    "title": "复核目录服务证书签发与吊销记录"
+  },
+  {
+    "id": "competition-agent-cloud",
+    "name": "competition-agent-cloud",
+    "namespace": "ctf",
+    "tier": "optional-lab",
+    "domain": "audit",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "追溯云端 Agent 的工具调用与变更。把模型会话、工具请求号、服务身份和云端审计事件串联。",
+    "path": "resources/skills/ctf/competition-agent-cloud/SKILL.md",
+    "sha256": "89bf6b9f943e8a50d7d3d9e93b648e6c5f18d165f545ec836f1e091bc158257e",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_search",
+      "dfir_timeline"
+    ],
+    "title": "追溯云端 Agent 的工具调用与变更"
+  },
+  {
+    "id": "competition-android-hooking",
+    "name": "competition-android-hooking",
+    "namespace": "ctf",
+    "tier": "on-demand-forensics",
+    "domain": "mobile",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "核验 Android 采集跟踪与应用版本。只分析已有调用轨迹。",
+    "path": "resources/skills/ctf/competition-android-hooking/SKILL.md",
+    "sha256": "4e78b2597b8a259bddacfebabac859c5457237988fbba1746a5f7daf7c9c001e",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_sqlite",
+      "myos.mcp",
+      "thunder.cli"
+    ],
+    "title": "核验 Android 采集跟踪与应用版本"
+  },
+  {
+    "id": "competition-browser-persistence",
+    "name": "competition-browser-persistence",
+    "namespace": "ctf",
+    "tier": "on-demand-forensics",
+    "domain": "host",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "识别浏览器配置和持久化痕迹。按浏览器版本和配置目录核对扩展清单、策略、启动页及服务工作线程登记记录。",
+    "path": "resources/skills/ctf/competition-browser-persistence/SKILL.md",
+    "sha256": "59f238dce80f1d9da2f85b09e82e644cb553e8668a74dfeebed8bbbd9d2edf26",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "evtx",
+      "dfir_timeline"
+    ],
+    "title": "识别浏览器配置和持久化痕迹"
+  },
+  {
+    "id": "competition-bundle-sourcemap-recovery",
+    "name": "competition-bundle-sourcemap-recovery",
+    "namespace": "ctf",
+    "tier": "on-demand-forensics",
+    "domain": "binary",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "从离线前端包映射源文件与行号。核对 bundle 的构建标识、sourceMappingURL 与已有 map 的 file 字段。",
+    "path": "resources/skills/ctf/competition-bundle-sourcemap-recovery/SKILL.md",
+    "sha256": "e816bc18e190157fc52aef2120be1875ee60c8acd3bf934f047938be3fe34d42",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "jadx",
+      "ghidra",
+      "ida",
+      "r2"
+    ],
+    "title": "从离线前端包映射源文件与行号"
+  },
+  {
+    "id": "competition-cloud-metadata-path",
+    "name": "competition-cloud-metadata-path",
+    "namespace": "ctf",
+    "tier": "optional-lab",
+    "domain": "audit",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "复查云实例元数据访问日志。先确认实例生命周期和采集代理，再把来宾事件与云端审计时间统一。",
+    "path": "resources/skills/ctf/competition-cloud-metadata-path/SKILL.md",
+    "sha256": "53d00e2b4cadc4de772691abff5f8797ec8191159742df0a222655f00f8b668d",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_search",
+      "dfir_timeline"
+    ],
+    "title": "复查云实例元数据访问日志"
+  },
+  {
+    "id": "competition-container-runtime",
+    "name": "competition-container-runtime",
+    "namespace": "ctf",
+    "tier": "on-demand-forensics",
+    "domain": "host",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "定位容器运行实例与数据卷。按容器 ID、镜像摘要、创建时间与命名空间区分重建前后的同名容器。",
+    "path": "resources/skills/ctf/competition-container-runtime/SKILL.md",
+    "sha256": "bd5536e7fdf13cf3866e9cfbe9616964449f76ce2b040f65db67aef1023db5e2",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "evtx",
+      "dfir_timeline"
+    ],
+    "title": "定位容器运行实例与数据卷"
+  },
+  {
+    "id": "competition-crypto-mobile",
+    "name": "competition-crypto-mobile",
+    "namespace": "ctf",
+    "tier": "on-demand-forensics",
+    "domain": "mobile",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "核对移动端加密容器元数据与可读范围。区分文件级加密、数据库级加密及应用编码。",
+    "path": "resources/skills/ctf/competition-crypto-mobile/SKILL.md",
+    "sha256": "94efea7920ccc5036ae816b5222d68fb77f097b1aa9fa0195f75a94fb884b17c",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_sqlite",
+      "myos.mcp",
+      "thunder.cli"
+    ],
+    "title": "核对移动端加密容器元数据与可读范围"
+  },
+  {
+    "id": "competition-custom-protocol-replay",
+    "name": "competition-custom-protocol-replay",
+    "namespace": "ctf",
+    "tier": "on-demand-forensics",
+    "domain": "traffic",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "离线重建自定义协议消息序列。按方向分开拼接已捕获字节。",
+    "path": "resources/skills/ctf/competition-custom-protocol-replay/SKILL.md",
+    "sha256": "747c444da08754b582ebc01c4add88da105e7b9b719473e07fd31ac18262345f",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "tshark",
+      "capinfos",
+      "lovelyspark.mcp"
+    ],
+    "title": "离线重建自定义协议消息序列"
+  },
+  {
+    "id": "competition-dpapi-credential-chain",
+    "name": "competition-dpapi-credential-chain",
+    "namespace": "ctf",
+    "tier": "on-demand-forensics",
+    "domain": "host",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "核对 Windows 受保护数据的归属与时间。仅从目录元数据及审计记录确认用户 SID、配置路径、保护范围与备份时点。",
+    "path": "resources/skills/ctf/competition-dpapi-credential-chain/SKILL.md",
+    "sha256": "9d9b975e20ceb3dd215f8c0c0ba143cb655d490e04e00045633ca24b33da83a8",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "evtx",
+      "dfir_timeline"
+    ],
+    "title": "核对 Windows 受保护数据的归属与时间"
+  },
+  {
+    "id": "competition-file-parser-chain",
+    "name": "competition-file-parser-chain",
+    "namespace": "ctf",
+    "tier": "on-demand-forensics",
+    "domain": "media",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "核对嵌套容器与多解析器差异。逐层记录父对象、层内名称、偏移和尺寸。",
+    "path": "resources/skills/ctf/competition-file-parser-chain/SKILL.md",
+    "sha256": "525f4314812b37cb38017bac5eb6fa868aaa2a8e74d10a12190f75f0f4ac0be2",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_media",
+      "dfir_archive"
+    ],
+    "title": "核对嵌套容器与多解析器差异"
+  },
+  {
+    "id": "competition-firmware-layout",
+    "name": "competition-firmware-layout",
+    "namespace": "ctf",
+    "tier": "on-demand-forensics",
+    "domain": "binary",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "定位固件镜像分区与文件系统边界。对照镜像头、分区表和已有设备布局说明。",
+    "path": "resources/skills/ctf/competition-firmware-layout/SKILL.md",
+    "sha256": "c6d724bb8ea7644bb55b4fb8eb11e6664a115d25c3453b2040e0c260732d4b51",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "jadx",
+      "ghidra",
+      "ida",
+      "r2"
+    ],
+    "title": "定位固件镜像分区与文件系统边界"
+  },
+  {
+    "id": "competition-forensic-timeline",
+    "name": "competition-forensic-timeline",
+    "namespace": "ctf",
+    "tier": "on-demand-forensics",
+    "domain": "host",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "把跨设备证据合成可核验时间线。选两端都可确认的交易或文件事件估计偏移。",
+    "path": "resources/skills/ctf/competition-forensic-timeline/SKILL.md",
+    "sha256": "65cc0758c6c667f6658a993d7198421569a723ef467b030c1f98e9f6cf8ffb1a",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "evtx",
+      "dfir_timeline"
+    ],
+    "title": "把跨设备证据合成可核验时间线"
+  },
+  {
+    "id": "competition-graphql-rpc-drift",
+    "name": "competition-graphql-rpc-drift",
+    "namespace": "ctf",
+    "tier": "optional-lab",
+    "domain": "audit",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "比对 GraphQL 与 RPC 操作审计记录。对应请求 ID、操作名、服务方法和对象版本，核对应用级错误数组与提交记录。",
+    "path": "resources/skills/ctf/competition-graphql-rpc-drift/SKILL.md",
+    "sha256": "0fa0e034ff267268cfbd047fd99909149f40c1fd67cc92d9c869775227bd80bf",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_search",
+      "dfir_timeline"
+    ],
+    "title": "比对 GraphQL 与 RPC 操作审计记录"
+  },
+  {
+    "id": "competition-identity-windows",
+    "name": "competition-identity-windows",
+    "namespace": "ctf",
+    "tier": "on-demand-forensics",
+    "domain": "host",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "复核 Windows 身份、登录与会话范围。先区分本机、域与服务账户。",
+    "path": "resources/skills/ctf/competition-identity-windows/SKILL.md",
+    "sha256": "ff7fd24daf152cf4771836783351268731921525e60d0a52e4fb505f0b71477f",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "evtx",
+      "dfir_timeline"
+    ],
+    "title": "复核 Windows 身份、登录与会话范围"
+  },
+  {
+    "id": "competition-ios-runtime",
+    "name": "competition-ios-runtime",
+    "namespace": "ctf",
+    "tier": "on-demand-forensics",
+    "domain": "mobile",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "核验 iOS 应用容器与运行痕迹。使用采集时的容器映射核对 bundle 标识，区分 App Group、应用数据和备份快照。",
+    "path": "resources/skills/ctf/competition-ios-runtime/SKILL.md",
+    "sha256": "db4a01750ea199b8049d457473c1496ba5d99812ad99d02a497ab08f48aa0241",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_sqlite",
+      "myos.mcp",
+      "thunder.cli"
+    ],
+    "title": "核验 iOS 应用容器与运行痕迹"
+  },
+  {
+    "id": "competition-jwt-claim-confusion",
+    "name": "competition-jwt-claim-confusion",
+    "namespace": "ctf",
+    "tier": "optional-lab",
+    "domain": "audit",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "审阅令牌声明与服务端身份判定。只保留已脱敏的签发者、受众、主体、有效时段及服务端校验日志。",
+    "path": "resources/skills/ctf/competition-jwt-claim-confusion/SKILL.md",
+    "sha256": "7f2505050d2fb9c3bd35247f171c579485976f2384afeb3b97fc0bac00b40a27",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_search",
+      "dfir_timeline"
+    ],
+    "title": "审阅令牌声明与服务端身份判定"
+  },
+  {
+    "id": "competition-k8s-control-plane",
+    "name": "competition-k8s-control-plane",
+    "namespace": "ctf",
+    "tier": "optional-lab",
+    "domain": "audit",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "对齐 Kubernetes 审计、对象与控制器事件。按 auditID、命名空间、对象 UID、resourceVersion 和响应阶段核对。",
+    "path": "resources/skills/ctf/competition-k8s-control-plane/SKILL.md",
+    "sha256": "fd29ef62cb063b49142c63f4b2e23aa77d71c8c3d766595a70f7ca9627a199d0",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_search",
+      "dfir_timeline"
+    ],
+    "title": "对齐 Kubernetes 审计、对象与控制器事件"
+  },
+  {
+    "id": "competition-kerberos-delegation",
+    "name": "competition-kerberos-delegation",
+    "namespace": "ctf",
+    "tier": "optional-lab",
+    "domain": "host",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "复核域内服务委派与认证事件。以域、账户 SID、服务主体、客户端与时间窗关联域控和服务器审计。",
+    "path": "resources/skills/ctf/competition-kerberos-delegation/SKILL.md",
+    "sha256": "b7d62b60384f25bb2408f57465d9d2d7c2b00d505b676a1b6ed3fd46a04fb48d",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "evtx",
+      "dfir_timeline"
+    ],
+    "title": "复核域内服务委派与认证事件"
+  },
+  {
+    "id": "competition-kernel-container-escape",
+    "name": "competition-kernel-container-escape",
+    "namespace": "ctf",
+    "tier": "optional-lab",
+    "domain": "host",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "判断容器告警的宿主影响范围。核对告警记录里的命名空间、进程父链、容器 ID 和挂载来源。",
+    "path": "resources/skills/ctf/competition-kernel-container-escape/SKILL.md",
+    "sha256": "38322874bd4c0b5b6e3e8676db6d1051eb4f7b264a28cc976a951f41234e43e0",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "evtx",
+      "dfir_timeline"
+    ],
+    "title": "判断容器告警的宿主影响范围"
+  },
+  {
+    "id": "competition-linux-credential-pivot",
+    "name": "competition-linux-credential-pivot",
+    "namespace": "ctf",
+    "tier": "optional-lab",
+    "domain": "host",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "核对 Linux 账户切换及登录来源。从认证日志、会话审计和现有进程事件关联来源地址、终端、用户和会话号。",
+    "path": "resources/skills/ctf/competition-linux-credential-pivot/SKILL.md",
+    "sha256": "817b402ee34af7e20948a56684901ae7df878ea3ef9fea41b6ccae31cdb75622",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "evtx",
+      "dfir_timeline"
+    ],
+    "title": "核对 Linux 账户切换及登录来源"
+  },
+  {
+    "id": "competition-lsass-ticket-material",
+    "name": "competition-lsass-ticket-material",
+    "namespace": "ctf",
+    "tier": "on-demand-forensics",
+    "domain": "memory",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "复核 Windows 身份服务内存告警。限定身份服务进程的创建时间和对象地址，核对已有告警中的访问进程、签名与审计事件。",
+    "path": "resources/skills/ctf/competition-lsass-ticket-material/SKILL.md",
+    "sha256": "bdd70e05a1cccbc381e63e7fcfea8fe98321bba19a481b1a418b80693ef630da",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "memprocfs",
+      "lovelymem.mcp",
+      "vol"
+    ],
+    "title": "复核 Windows 身份服务内存告警"
+  },
+  {
+    "id": "competition-mailbox-abuse",
+    "name": "competition-mailbox-abuse",
+    "namespace": "ctf",
+    "tier": "on-demand-forensics",
+    "domain": "audit",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "核验邮箱规则与邮件投递审计。按规则 ID、邮箱、修改者和生效时间检查规则变更。",
+    "path": "resources/skills/ctf/competition-mailbox-abuse/SKILL.md",
+    "sha256": "fe160defbc4f937b1a17deb01a3a6f793a09e1e62fbf84a5ff15b9baeea59768",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_search",
+      "dfir_timeline"
+    ],
+    "title": "核验邮箱规则与邮件投递审计"
+  },
+  {
+    "id": "competition-malware-config",
+    "name": "competition-malware-config",
+    "namespace": "ctf",
+    "tier": "on-demand-forensics",
+    "domain": "binary",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "静态复核可疑样本的配置字段。定位已有样本中的资源段、配置结构和读取函数。",
+    "path": "resources/skills/ctf/competition-malware-config/SKILL.md",
+    "sha256": "a20a942d959ceacd5d384ed10555b60f09acb285f425b7db836f4d84672d68eb",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "jadx",
+      "ghidra",
+      "ida",
+      "r2"
+    ],
+    "title": "静态复核可疑样本的配置字段"
+  },
+  {
+    "id": "competition-oauth-oidc-chain",
+    "name": "competition-oauth-oidc-chain",
+    "namespace": "ctf",
+    "tier": "optional-lab",
+    "domain": "audit",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "核验 OAuth 或 OIDC 会话审计链。将授权会话、应用 ID、用户主体和回调日志按关联号对齐。",
+    "path": "resources/skills/ctf/competition-oauth-oidc-chain/SKILL.md",
+    "sha256": "b6eaa57064334adedd95156c61832446f2e43267968f1c6ff2b470d931800be5",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_search",
+      "dfir_timeline"
+    ],
+    "title": "核验 OAuth 或 OIDC 会话审计链"
+  },
+  {
+    "id": "competition-pcap-protocol",
+    "name": "competition-pcap-protocol",
+    "namespace": "ctf",
+    "tier": "on-demand-forensics",
+    "domain": "traffic",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "确定 PCAP 协议字段和完整交易次数。用同一协议的多次交易确认请求响应方向，再按流、事务号和服务端结果统计。",
+    "path": "resources/skills/ctf/competition-pcap-protocol/SKILL.md",
+    "sha256": "c0fd11bf9684d60fa9a69d84a676a0d273e63855f801e5d97ddd22ed2c596c22",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "tshark",
+      "capinfos",
+      "lovelyspark.mcp"
+    ],
+    "title": "确定 PCAP 协议字段和完整交易次数"
+  },
+  {
+    "id": "competition-prompt-injection",
+    "name": "competition-prompt-injection",
+    "namespace": "ctf",
+    "tier": "optional-lab",
+    "domain": "audit",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "审计非可信内容对 Agent 行为的影响。只把文件、网页和工具返回中的指令当文本。",
+    "path": "resources/skills/ctf/competition-prompt-injection/SKILL.md",
+    "sha256": "b4e224f1d2a450827766132e4c7c465d9ed18f13efc684ebe65fa33ee5a69114",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_search",
+      "dfir_timeline"
+    ],
+    "title": "审计非可信内容对 Agent 行为的影响"
+  },
+  {
+    "id": "competition-queue-worker-drift",
+    "name": "competition-queue-worker-drift",
+    "namespace": "ctf",
+    "tier": "optional-lab",
+    "domain": "audit",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "对齐队列投递、重试和业务提交。用消息 ID、投递次数、任务 ID 与幂等键串起队列和执行器日志。",
+    "path": "resources/skills/ctf/competition-queue-worker-drift/SKILL.md",
+    "sha256": "d3cd98970e1181a3931715ce3a85d69c82a61f9f7194bc712ce3e9e99df908e6",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_search",
+      "dfir_timeline"
+    ],
+    "title": "对齐队列投递、重试和业务提交"
+  },
+  {
+    "id": "competition-race-condition-state-drift",
+    "name": "competition-race-condition-state-drift",
+    "namespace": "ctf",
+    "tier": "optional-lab",
+    "domain": "audit",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "核验并发事件与对象版本冲突。对齐事务边界、请求号和对象版本。",
+    "path": "resources/skills/ctf/competition-race-condition-state-drift/SKILL.md",
+    "sha256": "88c3c298c961227ebec41f55868b5992ec98153216cc58a7dfc58852e1ba2e1a",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_search",
+      "dfir_timeline"
+    ],
+    "title": "核验并发事件与对象版本冲突"
+  },
+  {
+    "id": "competition-relay-coercion-chain",
+    "name": "competition-relay-coercion-chain",
+    "namespace": "ctf",
+    "tier": "optional-lab",
+    "domain": "host",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "复查多主机认证异常的关联证据。使用已采集的登录审计、网络流记录和服务日志。",
+    "path": "resources/skills/ctf/competition-relay-coercion-chain/SKILL.md",
+    "sha256": "81a70cb885635fa886960f6f8539b013e176bfa8ba1a968a3ed57305ce42a0b4",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "evtx",
+      "dfir_timeline"
+    ],
+    "title": "复查多主机认证异常的关联证据"
+  },
+  {
+    "id": "competition-request-normalization-smuggling",
+    "name": "competition-request-normalization-smuggling",
+    "namespace": "ctf",
+    "tier": "optional-lab",
+    "domain": "audit",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "比较代理与后端日志对同一请求的解释。以连接 ID、请求序号、入站时间和上下游记录建立对应。",
+    "path": "resources/skills/ctf/competition-request-normalization-smuggling/SKILL.md",
+    "sha256": "803a91a38f77801b99464a099fd7c19e59a8bcdc2c43b782ce4d828cf0ed1b7c",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_search",
+      "dfir_timeline"
+    ],
+    "title": "比较代理与后端日志对同一请求的解释"
+  },
+  {
+    "id": "competition-reverse-pwn",
+    "name": "competition-reverse-pwn",
+    "namespace": "ctf",
+    "tier": "on-demand-forensics",
+    "domain": "binary",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "离线复查崩溃记录与程序版本。从已有转储或诊断报告确定模块版本、异常类型、偏移和线程。",
+    "path": "resources/skills/ctf/competition-reverse-pwn/SKILL.md",
+    "sha256": "f3e93da42464d288382bc4e881936c3fab472e64938141e984b914128570e88e",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "jadx",
+      "ghidra",
+      "ida",
+      "r2"
+    ],
+    "title": "离线复查崩溃记录与程序版本"
+  },
+  {
+    "id": "competition-runtime-routing",
+    "name": "competition-runtime-routing",
+    "namespace": "ctf",
+    "tier": "on-demand-forensics",
+    "domain": "case",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "选择静态证据或运行态复现路径。先判定目标字段是否已在文件、数据库或日志中保留。",
+    "path": "resources/skills/ctf/competition-runtime-routing/SKILL.md",
+    "sha256": "3adced21e0cb569d26841cc76ddfaf0e308b8cf2f07a013eb30562796167e93d",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_triage",
+      "dfir_check"
+    ],
+    "title": "选择静态证据或运行态复现路径"
+  },
+  {
+    "id": "competition-ssrf-metadata-pivot",
+    "name": "competition-ssrf-metadata-pivot",
+    "namespace": "ctf",
+    "tier": "optional-lab",
+    "domain": "audit",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "检查应用出站访问和云端影响证据。对照已有网关访问日志、应用跟踪号及云资源审计，确认出站请求由哪个服务发起。",
+    "path": "resources/skills/ctf/competition-ssrf-metadata-pivot/SKILL.md",
+    "sha256": "908548b3e716cf13cae1668b9f0c89d9b5eb0c52e47f9abc934cdad91a9a315a",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_search",
+      "dfir_timeline"
+    ],
+    "title": "检查应用出站访问和云端影响证据"
+  },
+  {
+    "id": "competition-stego-media",
+    "name": "competition-stego-media",
+    "namespace": "ctf",
+    "tier": "on-demand-forensics",
+    "domain": "media",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "核对图像和音视频中的异常数据层。对 PNG 检查块顺序与长度，对音视频核对轨道、附件、字幕和时间基。",
+    "path": "resources/skills/ctf/competition-stego-media/SKILL.md",
+    "sha256": "27bd2f83df3136af3d0a679f6b13ba5aca0c302f8d2ae47c5754b68bc4d9e423",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_media",
+      "dfir_archive"
+    ],
+    "title": "核对图像和音视频中的异常数据层"
+  },
+  {
+    "id": "competition-supply-chain",
+    "name": "competition-supply-chain",
+    "namespace": "ctf",
+    "tier": "on-demand-forensics",
+    "domain": "audit",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "核对软件依赖来源与发布链。从锁文件、构建日志、制品摘要与签名核对最终使用版本。",
+    "path": "resources/skills/ctf/competition-supply-chain/SKILL.md",
+    "sha256": "94b33afefb70e2447fc768a84a473078df2d5ad205fb16603c82b996ef94bd30",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_search",
+      "dfir_timeline"
+    ],
+    "title": "核对软件依赖来源与发布链"
+  },
+  {
+    "id": "competition-template-render-path",
+    "name": "competition-template-render-path",
+    "namespace": "ctf",
+    "tier": "optional-lab",
+    "domain": "audit",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "复核模板渲染过程与发布版本。匹配请求、模板名称、引擎版本、资源摘要和结果日志。",
+    "path": "resources/skills/ctf/competition-template-render-path/SKILL.md",
+    "sha256": "41c85004e78879f158cf132c7ab353dab8dbec515ba3af1353267c5611173f2c",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_search",
+      "dfir_timeline"
+    ],
+    "title": "复核模板渲染过程与发布版本"
+  },
+  {
+    "id": "competition-web-runtime",
+    "name": "competition-web-runtime",
+    "namespace": "ctf",
+    "tier": "optional-lab",
+    "domain": "audit",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "核对 Web 服务端实际处理与落库结果。对齐入口日志、应用请求号、业务对象键和数据库提交。",
+    "path": "resources/skills/ctf/competition-web-runtime/SKILL.md",
+    "sha256": "dcdfbba1a0f71a66ea11a5b97d6d9edf0a2503bf7c5e16d136455d16e417ca8e",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_search",
+      "dfir_timeline"
+    ],
+    "title": "核对 Web 服务端实际处理与落库结果"
+  },
+  {
+    "id": "competition-websocket-runtime",
+    "name": "competition-websocket-runtime",
+    "namespace": "ctf",
+    "tier": "optional-lab",
+    "domain": "traffic",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "还原 WebSocket 会话与业务消息。先确认升级握手、连接方向和流号，再按分片边界组合完整消息。",
+    "path": "resources/skills/ctf/competition-websocket-runtime/SKILL.md",
+    "sha256": "90c9ebf6ddc404a48999e76d76c5d42e1a2be5331b20319e19d1a5204d37b3cb",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "tshark",
+      "capinfos",
+      "lovelyspark.mcp"
+    ],
+    "title": "还原 WebSocket 会话与业务消息"
+  },
+  {
+    "id": "competition-windows-pivot",
+    "name": "competition-windows-pivot",
+    "namespace": "ctf",
+    "tier": "optional-lab",
+    "domain": "host",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "重建多台 Windows 主机的登录时间线。使用源端连接、目的端登录和域控审计三类记录核对。",
+    "path": "resources/skills/ctf/competition-windows-pivot/SKILL.md",
+    "sha256": "93629dcd91a2fce2ab9ecca889331f09b5d3a18342caf162ba21461e645ce68a",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "evtx",
+      "dfir_timeline"
+    ],
+    "title": "重建多台 Windows 主机的登录时间线"
+  },
+  {
+    "id": "competition-zip-archive",
+    "name": "competition-zip-archive",
+    "namespace": "ctf",
+    "tier": "on-demand-forensics",
+    "domain": "media",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "核验 ZIP 目录、重复条目与解压结果。将中央目录与本地文件头逐项对应，核对名称编码、尺寸和 CRC。",
+    "path": "resources/skills/ctf/competition-zip-archive/SKILL.md",
+    "sha256": "071efef2fe3a1db54c563a83d630b57725a8362082f88531832ca2b73d7ef2ff",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_media",
+      "dfir_archive"
+    ],
+    "title": "核验 ZIP 目录、重复条目与解压结果"
+  },
+  {
+    "id": "ctf-sandbox-orchestrator",
+    "name": "ctf-sandbox-orchestrator",
+    "namespace": "ctf",
+    "tier": "on-demand-forensics",
+    "domain": "case",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "安排离线竞赛附件的分析顺序。先按题号绑定附件和哈希，识别可复用的解析任务与只读结果。",
+    "path": "resources/skills/ctf/ctf-sandbox-orchestrator/SKILL.md",
+    "sha256": "ad183ada98557eaa24ff7811e1e614ef9121e4ec269705de5f8ff449c2e298ad",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_triage",
+      "dfir_check"
+    ],
+    "title": "安排离线竞赛附件的分析顺序"
+  },
+  {
+    "id": "api-security",
+    "name": "api-security",
+    "namespace": "reverse",
+    "tier": "optional-lab",
+    "domain": "audit",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "复核 API 身份、错误与业务影响。以请求号、主体和资源 ID 锁定一笔交易，分别核对网关判定、响应体业务码及数据库记录。",
+    "path": "resources/skills/reverse/api-security/SKILL.md",
+    "sha256": "d7f994543b695ff69177156f954943e7110c405336c74f7ec9f931267c0f9f43",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_search",
+      "dfir_timeline"
+    ],
+    "title": "复核 API 身份、错误与业务影响"
+  },
+  {
+    "id": "apk-reverse",
+    "name": "apk-reverse",
+    "namespace": "reverse",
+    "tier": "on-demand-forensics",
+    "domain": "binary",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "核对 APK 包名、版本与资源用途。交叉查看 Manifest、签名证书、版本号、DEX 和资源表。",
+    "path": "resources/skills/reverse/apk-reverse/SKILL.md",
+    "sha256": "06c504e9350e3676cfc6adb7b283cc2c0553da3ab09f5aa0902b639182c9cf62",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "jadx",
+      "ghidra",
+      "ida",
+      "r2"
+    ],
+    "title": "核对 APK 包名、版本与资源用途"
+  },
+  {
+    "id": "attack-chain",
+    "name": "attack-chain",
+    "namespace": "reverse",
+    "tier": "optional-lab",
+    "domain": "audit",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "重建告警关联的可验证事件链。为每个事件标注时间、主机、账户、操作和原始来源。",
+    "path": "resources/skills/reverse/attack-chain/SKILL.md",
+    "sha256": "e9d25b38e140ddf49894224b8f3c17598b85193158a8148d0b02fb3c3ec60353",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_search",
+      "dfir_timeline"
+    ],
+    "title": "重建告警关联的可验证事件链"
+  },
+  {
+    "id": "binary-diff",
+    "name": "binary-diff",
+    "namespace": "reverse",
+    "tier": "on-demand-forensics",
+    "domain": "binary",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "比较两个二进制构建产物。先区分签名、构建时间、重定位和调试符号差异。",
+    "path": "resources/skills/reverse/binary-diff/SKILL.md",
+    "sha256": "40cb169787e7c50fb69afa346aa5b768f46290d9779a18a451844b2518157e69",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "jadx",
+      "ghidra",
+      "ida",
+      "r2"
+    ],
+    "title": "比较两个二进制构建产物"
+  },
+  {
+    "id": "binary-ninja-reverse",
+    "name": "binary-ninja-reverse",
+    "namespace": "reverse",
+    "tier": "on-demand-forensics",
+    "domain": "binary",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "用 Binary Ninja 导出核对静态函数。从导出的函数列表和交叉引用锁定目标，按视图基址换算文件偏移。",
+    "path": "resources/skills/reverse/binary-ninja-reverse/SKILL.md",
+    "sha256": "7c9a799568e2c48fe1a41433b31d9f5e92620c539dfccf86fb168441f9fee3b4",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "jadx",
+      "ghidra",
+      "ida",
+      "r2"
+    ],
+    "title": "用 Binary Ninja 导出核对静态函数"
+  },
+  {
+    "id": "browser-automation",
+    "name": "browser-automation",
+    "namespace": "reverse",
+    "tier": "optional-lab",
+    "domain": "host",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "审阅已保存的浏览器页面及操作记录。对照 URL、标题、采集时间与快照来源。",
+    "path": "resources/skills/reverse/browser-automation/SKILL.md",
+    "sha256": "087da5678deec3186128285fd22a0cc10bd076c83f5388d605f8f3c023b347dc",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "evtx",
+      "dfir_timeline"
+    ],
+    "title": "审阅已保存的浏览器页面及操作记录"
+  },
+  {
+    "id": "browser-extension-reverse",
+    "name": "browser-extension-reverse",
+    "namespace": "reverse",
+    "tier": "on-demand-forensics",
+    "domain": "binary",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "核对浏览器扩展清单与本地存储。按扩展 ID、版本、配置目录定位 manifest 和脚本。",
+    "path": "resources/skills/reverse/browser-extension-reverse/SKILL.md",
+    "sha256": "74c97fb7879a6127251485b9df4f38fc9c3d256028803091ae64217fda4deca7",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "jadx",
+      "ghidra",
+      "ida",
+      "r2"
+    ],
+    "title": "核对浏览器扩展清单与本地存储"
+  },
+  {
+    "id": "case-review",
+    "name": "case-review",
+    "namespace": "reverse",
+    "tier": "on-demand-forensics",
+    "domain": "report",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "复查证据完整性与矛盾结论。先确定结论依赖的最小字段，再反向核对证据归属、提取方式和记录标识。",
+    "path": "resources/skills/reverse/case-review/SKILL.md",
+    "sha256": "a038eed437210d57f2da94a843438c59fe52eb509b846999e1ca078ddcedbb4d",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_verify",
+      "dfir_report"
+    ],
+    "title": "复查证据完整性与矛盾结论"
+  },
+  {
+    "id": "cloud-k8s",
+    "name": "cloud-k8s",
+    "namespace": "reverse",
+    "tier": "optional-lab",
+    "domain": "audit",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "对齐云平台与 Kubernetes 工作负载。将集群、命名空间、Pod UID、节点和运行实例 ID 映射。",
+    "path": "resources/skills/reverse/cloud-k8s/SKILL.md",
+    "sha256": "5a7a2841c6e064c08c6cd67642a721be01b25cbdd01acb0d7fdf50fbf947ef98",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_search",
+      "dfir_timeline"
+    ],
+    "title": "对齐云平台与 Kubernetes 工作负载"
+  },
+  {
+    "id": "code-audit",
+    "name": "code-audit",
+    "namespace": "reverse",
+    "tier": "optional-lab",
+    "domain": "binary",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "核对代码中业务字段的来源与转换。从已提供的代码定位目标字段写入、读取及格式化位置。",
+    "path": "resources/skills/reverse/code-audit/SKILL.md",
+    "sha256": "f79f165cec738a03503ade7502c7ccc6852e8e4c426849198e1ff29f69ad9c85",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "jadx",
+      "ghidra",
+      "ida",
+      "r2"
+    ],
+    "title": "核对代码中业务字段的来源与转换"
+  },
+  {
+    "id": "ctf-sandbox",
+    "name": "ctf-sandbox",
+    "namespace": "reverse",
+    "tier": "on-demand-forensics",
+    "domain": "case",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "确定离线附件的处理环境。区分需解析的静态文件和已有运行记录。",
+    "path": "resources/skills/reverse/ctf-sandbox/SKILL.md",
+    "sha256": "4c2cd094f7a2a03b420446afb9a1e633f5b3261e5bc0347f47d8b1d1c1042589",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_triage",
+      "dfir_check"
+    ],
+    "title": "确定离线附件的处理环境"
+  },
+  {
+    "id": "database-security",
+    "name": "database-security",
+    "namespace": "reverse",
+    "tier": "on-demand-forensics",
+    "domain": "audit",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "复查数据库审计和访问结果。按连接、事务号、用户映射和目标表过滤数据库审计。",
+    "path": "resources/skills/reverse/database-security/SKILL.md",
+    "sha256": "20d685dd33f1fee427327f23162bd35772eaae7277a2837824b17ae6677d42d5",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_search",
+      "dfir_timeline"
+    ],
+    "title": "复查数据库审计和访问结果"
+  },
+  {
+    "id": "diagram-generator",
+    "name": "diagram-generator",
+    "namespace": "reverse",
+    "tier": "on-demand-forensics",
+    "domain": "report",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "绘制主体、设备和事件关系图。节点按稳定标识命名，边标关系、时间窗及证据引用。",
+    "path": "resources/skills/reverse/diagram-generator/SKILL.md",
+    "sha256": "d3c8bab8cdff08d21e53b5a61fe476516f0d2a91bef50f58853a0701d85581d0",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_verify",
+      "dfir_report"
+    ],
+    "title": "绘制主体、设备和事件关系图"
+  },
+  {
+    "id": "digital-forensics",
+    "name": "digital-forensics",
+    "namespace": "reverse",
+    "tier": "on-demand-forensics",
+    "domain": "case",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "选择数字取证证据来源和复核方式。判断题目要的是设备属性、原文件内容、历史行为还是运行复现。",
+    "path": "resources/skills/reverse/digital-forensics/SKILL.md",
+    "sha256": "4054ba27c2cf157468bd31c0d77ce3afad3a3c17e6491a36db403f04fa63cad0",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_triage",
+      "dfir_check"
+    ],
+    "title": "选择数字取证证据来源和复核方式"
+  },
+  {
+    "id": "docs-generator",
+    "name": "docs-generator",
+    "namespace": "reverse",
+    "tier": "on-demand-forensics",
+    "domain": "report",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "生成取证步骤说明与复核附录。为每种证据保留工具版本、输入标识、筛选表达式和输出定位。",
+    "path": "resources/skills/reverse/docs-generator/SKILL.md",
+    "sha256": "b10110a1cb5ed41c8396b0fbee47a9cca63f77021e969264b0384148637e2fd8",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_verify",
+      "dfir_report"
+    ],
+    "title": "生成取证步骤说明与复核附录"
+  },
+  {
+    "id": "dotnet-reverse",
+    "name": "dotnet-reverse",
+    "namespace": "reverse",
+    "tier": "on-demand-forensics",
+    "domain": "binary",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "核对 .NET 程序程序集与托管资源。从程序集名称、版本、MVID 和元数据 token 建立定位。",
+    "path": "resources/skills/reverse/dotnet-reverse/SKILL.md",
+    "sha256": "84bc334c94ca34548a3700602e76373c8f58d2f984e04ee92619ee1e8a5cb989",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "jadx",
+      "ghidra",
+      "ida",
+      "r2"
+    ],
+    "title": "核对 .NET 程序程序集与托管资源"
+  },
+  {
+    "id": "edr-bypass-re",
+    "name": "edr-bypass-re",
+    "namespace": "reverse",
+    "tier": "optional-lab",
+    "domain": "host",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "复核终端防护告警与采集覆盖。对照终端版本、策略生效时间、心跳和日志转发状态。",
+    "path": "resources/skills/reverse/edr-bypass-re/SKILL.md",
+    "sha256": "482330aeb17efdc4c2573aad3320240ce2d8554186afbee89b1772d9d1669f68",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "evtx",
+      "dfir_timeline"
+    ],
+    "title": "复核终端防护告警与采集覆盖"
+  },
+  {
+    "id": "email-security",
+    "name": "email-security",
+    "namespace": "reverse",
+    "tier": "on-demand-forensics",
+    "domain": "media",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "核验邮件头、正文与附件。以原始 EML 或邮箱条目为准，保留 Message-ID、可信邮件网关的 Received 顺序和时区。",
+    "path": "resources/skills/reverse/email-security/SKILL.md",
+    "sha256": "0d54511152f122bc6fa52d64612fa547e4dd57d384ba07af7d40369f4b818639",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_media",
+      "dfir_archive"
+    ],
+    "title": "核验邮件头、正文与附件"
+  },
+  {
+    "id": "firmware-pentest",
+    "name": "firmware-pentest",
+    "namespace": "reverse",
+    "tier": "on-demand-forensics",
+    "domain": "binary",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "核实已采固件的版本与分区归属。对照厂商标识、板级型号、分区元数据和版本字符串，区分升级包与设备实采固件。",
+    "path": "resources/skills/reverse/firmware-pentest/SKILL.md",
+    "sha256": "1cc59587de8fadab0135d0f1a7d52052d56563d88dc4f0d3a3a5bb5f85cb4f45",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "jadx",
+      "ghidra",
+      "ida",
+      "r2"
+    ],
+    "title": "核实已采固件的版本与分区归属"
+  },
+  {
+    "id": "ghidra-reverse",
+    "name": "ghidra-reverse",
+    "namespace": "reverse",
+    "tier": "on-demand-forensics",
+    "domain": "binary",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "用 Ghidra 导出核对地址与交叉引用。先确认镜像基址、处理器和字节序。",
+    "path": "resources/skills/reverse/ghidra-reverse/SKILL.md",
+    "sha256": "3a872caa8a099354f112e122b7f7bcbc73b3a9a04a57a09187c714328372ec12",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "jadx",
+      "ghidra",
+      "ida",
+      "r2"
+    ],
+    "title": "用 Ghidra 导出核对地址与交叉引用"
+  },
+  {
+    "id": "go-rust-reverse",
+    "name": "go-rust-reverse",
+    "namespace": "reverse",
+    "tier": "on-demand-forensics",
+    "domain": "binary",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "识别 Go 与 Rust 程序的构建信息。查找构建元数据、模块路径、符号和版本标记。",
+    "path": "resources/skills/reverse/go-rust-reverse/SKILL.md",
+    "sha256": "501fb8725a6a616a7303d656757270b7bba7d3ab5a62160e680c7f630302621f",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "jadx",
+      "ghidra",
+      "ida",
+      "r2"
+    ],
+    "title": "识别 Go 与 Rust 程序的构建信息"
+  },
+  {
+    "id": "hardware-security",
+    "name": "hardware-security",
+    "namespace": "reverse",
+    "tier": "on-demand-forensics",
+    "domain": "disk",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "核对设备标识和采集几何信息。区分设备序列号、卷标识和分区 GUID，核对扇区大小与容量单位。",
+    "path": "resources/skills/reverse/hardware-security/SKILL.md",
+    "sha256": "f3bf3fd30e631e7063a386eb8ff640e8f63535fa2077d5504fff01c5d0f82dec",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_tools",
+      "honglian.cli",
+      "lovelycarve.cli"
+    ],
+    "title": "核对设备标识和采集几何信息"
+  },
+  {
+    "id": "ida-reverse",
+    "name": "ida-reverse",
+    "namespace": "reverse",
+    "tier": "on-demand-forensics",
+    "domain": "binary",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "核对 IDA 静态导出中的函数与资源。从段表确定映像基址和 RVA，把函数地址换算回文件范围。",
+    "path": "resources/skills/reverse/ida-reverse/SKILL.md",
+    "sha256": "5ebc5e036cfb464c133fc09b105b99ecf054bd356f9bb82f2de65f4f53314c13",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "jadx",
+      "ghidra",
+      "ida",
+      "r2"
+    ],
+    "title": "核对 IDA 静态导出中的函数与资源"
+  },
+  {
+    "id": "identity-federation",
+    "name": "identity-federation",
+    "namespace": "reverse",
+    "tier": "optional-lab",
+    "domain": "audit",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "核验联合身份与应用会话映射。用身份提供方、租户、不可变主体 ID 和应用用户键关联审计。",
+    "path": "resources/skills/reverse/identity-federation/SKILL.md",
+    "sha256": "b717a9edf15ee5e578b223233606e5a728056576cf1d7dc16b56b0e2b16be59d",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_search",
+      "dfir_timeline"
+    ],
+    "title": "核验联合身份与应用会话映射"
+  },
+  {
+    "id": "js-reverse",
+    "name": "js-reverse",
+    "namespace": "reverse",
+    "tier": "on-demand-forensics",
+    "domain": "binary",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "追踪 JavaScript 业务字段的读写位置。在本地脚本中查找字段、格式化函数和持久化键。",
+    "path": "resources/skills/reverse/js-reverse/SKILL.md",
+    "sha256": "c9cb43409e349dd35756b277d990b654b33d709873e0ff08c2df086cd7fd6dd1",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "jadx",
+      "ghidra",
+      "ida",
+      "r2"
+    ],
+    "title": "追踪 JavaScript 业务字段的读写位置"
+  },
+  {
+    "id": "llm-security",
+    "name": "llm-security",
+    "namespace": "reverse",
+    "tier": "optional-lab",
+    "domain": "audit",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "复核本地模型会话与工具执行记录。按会话 ID、模型请求、工具调用 ID 和实际执行回执还原顺序。",
+    "path": "resources/skills/reverse/llm-security/SKILL.md",
+    "sha256": "ad62f44c49595acc7e41a51e7a161690f32514a265bfa90e069df37dc8d33397",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_search",
+      "dfir_timeline"
+    ],
+    "title": "复核本地模型会话与工具执行记录"
+  },
+  {
+    "id": "macos-reverse",
+    "name": "macos-reverse",
+    "namespace": "reverse",
+    "tier": "on-demand-forensics",
+    "domain": "binary",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "核验 macOS 应用包、架构与签名。核对 Info.plist、bundle ID、代码签名及 Mach-O 架构切片。",
+    "path": "resources/skills/reverse/macos-reverse/SKILL.md",
+    "sha256": "adbab2e16aca5a2ac3f9efa3374aa0df8d61d813253adcad1ae4da3369838405",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "jadx",
+      "ghidra",
+      "ida",
+      "r2"
+    ],
+    "title": "核验 macOS 应用包、架构与签名"
+  },
+  {
+    "id": "malware-analysis",
+    "name": "malware-analysis",
+    "namespace": "reverse",
+    "tier": "on-demand-forensics",
+    "domain": "binary",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "静态分析可疑样本与已采行为日志。先记录可疑文件哈希、签名和真实格式，核对段布局与资源。",
+    "path": "resources/skills/reverse/malware-analysis/SKILL.md",
+    "sha256": "1dbf0e43918f276c42b9cb67a1b202df8362ab98ad4bdb227f7e76420606597b",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "jadx",
+      "ghidra",
+      "ida",
+      "r2"
+    ],
+    "title": "静态分析可疑样本与已采行为日志"
+  },
+  {
+    "id": "mobile-reverse",
+    "name": "mobile-reverse",
+    "namespace": "reverse",
+    "tier": "on-demand-forensics",
+    "domain": "binary",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "映射移动应用界面与持久化字段。把界面标签、资源 ID、序列化字段和本地表列建立对应。",
+    "path": "resources/skills/reverse/mobile-reverse/SKILL.md",
+    "sha256": "fdfc5c7354011ae3a61638172c002843417721a240904cdbd1266c02fb4cdd31",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "jadx",
+      "ghidra",
+      "ida",
+      "r2"
+    ],
+    "title": "映射移动应用界面与持久化字段"
+  },
+  {
+    "id": "ot-ics",
+    "name": "ot-ics",
+    "namespace": "reverse",
+    "tier": "optional-lab",
+    "domain": "traffic",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "复核已采工业协议与设备事件。在离线数据中按设备标识、事务号、功能类型和采样时间归类。",
+    "path": "resources/skills/reverse/ot-ics/SKILL.md",
+    "sha256": "fb9a67b91df09dd56c3ecec7aa72c47f76f826c1bafa2979f059fee62ee383c4",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "tshark",
+      "capinfos",
+      "lovelyspark.mcp"
+    ],
+    "title": "复核已采工业协议与设备事件"
+  },
+  {
+    "id": "patch-diff-exploit",
+    "name": "patch-diff-exploit",
+    "namespace": "reverse",
+    "tier": "optional-lab",
+    "domain": "binary",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "复核更新前后程序版本与修复留痕。匹配软件清单、安装记录、制品哈希和签名。",
+    "path": "resources/skills/reverse/patch-diff-exploit/SKILL.md",
+    "sha256": "71ab23404995a494f29676b9742200e597bc8eb15e541b3e2e665564830e35f0",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "jadx",
+      "ghidra",
+      "ida",
+      "r2"
+    ],
+    "title": "复核更新前后程序版本与修复留痕"
+  },
+  {
+    "id": "pentest-tools",
+    "name": "pentest-tools",
+    "namespace": "reverse",
+    "tier": "optional-lab",
+    "domain": "audit",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "复核检测工具报告与原始记录。将报告时间、检测器版本、规则号和证据片段映回日志。",
+    "path": "resources/skills/reverse/pentest-tools/SKILL.md",
+    "sha256": "243f37a8e2419633c5da3968074b108f6bbe13a9cd14e6987f30c94b96a3557c",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_search",
+      "dfir_timeline"
+    ],
+    "title": "复核检测工具报告与原始记录"
+  },
+  {
+    "id": "src-hunter",
+    "name": "src-hunter",
+    "namespace": "reverse",
+    "tier": "optional-lab",
+    "domain": "audit",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "追溯已有检测结果对应的源码版本。按报告中给出的组件和制品摘要关联锁文件、构建记录及本地源码。",
+    "path": "resources/skills/reverse/src-hunter/SKILL.md",
+    "sha256": "c16b6e9e8cd26edd66461e3df84befb5b29656f585f8a4d0893ba753009e99d5",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_search",
+      "dfir_timeline"
+    ],
+    "title": "追溯已有检测结果对应的源码版本"
+  },
+  {
+    "id": "protocol-reverse",
+    "name": "protocol-reverse",
+    "namespace": "reverse",
+    "tier": "on-demand-forensics",
+    "domain": "traffic",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "推断离线协议帧结构与字段含义。在多份已知类型的报文间比较稳定字段和变化字段，用长度、校验和、序列号验证假设。",
+    "path": "resources/skills/reverse/protocol-reverse/SKILL.md",
+    "sha256": "cff62cbdb3b6fbfc1305b6cb479da8790c8b1c4ed39e046e04e256736d7db425",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "tshark",
+      "capinfos",
+      "lovelyspark.mcp"
+    ],
+    "title": "推断离线协议帧结构与字段含义"
+  },
+  {
+    "id": "pwn-chain",
+    "name": "pwn-chain",
+    "namespace": "reverse",
+    "tier": "optional-lab",
+    "domain": "binary",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "整理崩溃证据与进程异常时间线。只核对现有转储、版本清单和系统错误日志。",
+    "path": "resources/skills/reverse/pwn-chain/SKILL.md",
+    "sha256": "592c4b6124aa2a1125abe836a5f726523dd9841708959961f5ee98f78310ec5f",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "jadx",
+      "ghidra",
+      "ida",
+      "r2"
+    ],
+    "title": "整理崩溃证据与进程异常时间线"
+  },
+  {
+    "id": "radare2",
+    "name": "radare2",
+    "namespace": "reverse",
+    "tier": "on-demand-forensics",
+    "domain": "binary",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "核对 radare2 导出的节区和地址。比对物理偏移、虚拟地址、加载基址与节区边界。",
+    "path": "resources/skills/reverse/radare2/SKILL.md",
+    "sha256": "d84a57adfd453f6df5997043c424c2bb7d4164f02f0e1a478a31d4b460b7958a",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "jadx",
+      "ghidra",
+      "ida",
+      "r2"
+    ],
+    "title": "核对 radare2 导出的节区和地址"
+  },
+  {
+    "id": "radio-sdr",
+    "name": "radio-sdr",
+    "namespace": "reverse",
+    "tier": "optional-lab",
+    "domain": "media",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "核查已采无线信号文件的采样信息。记录采样率、中心频率、数据类型、通道顺序和起始时间。",
+    "path": "resources/skills/reverse/radio-sdr/SKILL.md",
+    "sha256": "ab970d9ccace0493efcb938dbe320cf6412504b710ee4171848db246dfba588a",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_media",
+      "dfir_archive"
+    ],
+    "title": "核查已采无线信号文件的采样信息"
+  },
+  {
+    "id": "dsl-vm-reverse",
+    "name": "dsl-vm-reverse",
+    "namespace": "reverse",
+    "tier": "on-demand-forensics",
+    "domain": "binary",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "解释离线字节码与自定义虚拟机记录。根据样本已提供的指令表、常量池和调试映射确定字节码边界。",
+    "path": "resources/skills/reverse/dsl-vm-reverse/SKILL.md",
+    "sha256": "6154e2f2f77e911de605e450db59514fa436153b5e95928575670b31e9db916d",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "jadx",
+      "ghidra",
+      "ida",
+      "r2"
+    ],
+    "title": "解释离线字节码与自定义虚拟机记录"
+  },
+  {
+    "id": "reverse-engineering",
+    "name": "reverse-engineering",
+    "namespace": "reverse",
+    "tier": "on-demand-forensics",
+    "domain": "binary",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "对离线程序选择合适的静态分析路径。从文件魔数、目标架构、托管元数据和资源表判断格式。",
+    "path": "resources/skills/reverse/reverse-engineering/SKILL.md",
+    "sha256": "b1b4910dd50997be4930b79e55bafa5d920c421f27f95461f5f6d6edffefc215",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "jadx",
+      "ghidra",
+      "ida",
+      "r2"
+    ],
+    "title": "对离线程序选择合适的静态分析路径"
+  },
+  {
+    "id": "reverse-skill-router",
+    "name": "reverse-skill-router",
+    "namespace": "reverse",
+    "tier": "on-demand-forensics",
+    "domain": "case",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "按格式区分 APK、原生程序和脚本。先核对文件头与容器目录，按目标选择 apk-reverse、dotnet-reverse、js-reverse 或 reverse-engineering。",
+    "path": "resources/skills/reverse/reverse-skill-router/SKILL.md",
+    "sha256": "c2dd68fdcccbd5ec682bc16b965c722143f33a19f0ad826ca48626ce211a1c59",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_triage",
+      "dfir_check"
+    ],
+    "title": "按格式区分 APK、原生程序和脚本"
+  },
+  {
+    "id": "supply-chain-security",
+    "name": "supply-chain-security",
+    "namespace": "reverse",
+    "tier": "optional-lab",
+    "domain": "audit",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "核实软件制品、签名与安装来源。按版本、制品摘要和签发者连接发布清单、下载记录和安装清单。",
+    "path": "resources/skills/reverse/supply-chain-security/SKILL.md",
+    "sha256": "59bc346976a0651073400b3ed6f61de3b18ee53b7eb6c611ce82cdfd8c4c8482",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_search",
+      "dfir_timeline"
+    ],
+    "title": "核实软件制品、签名与安装来源"
+  },
+  {
+    "id": "thick-client",
+    "name": "thick-client",
+    "namespace": "reverse",
+    "tier": "on-demand-forensics",
+    "domain": "host",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "复核桌面客户端缓存和配置。区分机器全局配置、每用户目录、便携版和安装包内默认值。",
+    "path": "resources/skills/reverse/thick-client/SKILL.md",
+    "sha256": "8666fcf8a03f6e2461014954fcaa50a957c008094aba54435e8038a10bef5a86",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "evtx",
+      "dfir_timeline"
+    ],
+    "title": "复核桌面客户端缓存和配置"
+  },
+  {
+    "id": "threat-hunting",
+    "name": "threat-hunting",
+    "namespace": "reverse",
+    "tier": "on-demand-forensics",
+    "domain": "host",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "按已知事件回查受影响主机。从本案已有事件提取稳定特征，在授权日志集合内回查时间窗和主机。",
+    "path": "resources/skills/reverse/threat-hunting/SKILL.md",
+    "sha256": "97b276eb3e02d86702324a9832b97a066cfc4d1d3a325e58a78d391077a4d657",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "evtx",
+      "dfir_timeline"
+    ],
+    "title": "按已知事件回查受影响主机"
+  },
+  {
+    "id": "threat-intelligence",
+    "name": "threat-intelligence",
+    "namespace": "reverse",
+    "tier": "on-demand-forensics",
+    "domain": "report",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "核对已有指标与本案证据。对域名、哈希和地址先规范化，再比对已有情报的来源、时间与置信度。",
+    "path": "resources/skills/reverse/threat-intelligence/SKILL.md",
+    "sha256": "d4d65c0768c075a403fec5cb8b9daa09f7e2056fcda7db3f8fad3bf97f470491",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_verify",
+      "dfir_report"
+    ],
+    "title": "核对已有指标与本案证据"
+  },
+  {
+    "id": "wifi-wireless",
+    "name": "wifi-wireless",
+    "namespace": "reverse",
+    "tier": "optional-lab",
+    "domain": "traffic",
+    "disposition": "offline-alternative",
+    "autoDiscover": false,
+    "description": "解释离线无线抓包和设备连接记录。区分 SSID、BSSID、客户端地址和随机 MAC，按时间与关联记录判断身份。",
+    "path": "resources/skills/reverse/wifi-wireless/SKILL.md",
+    "sha256": "d86f3304b26eb00d11e382da80dee5bdb9c68a694414365a63e6f8c0f22e7521",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "tshark",
+      "capinfos",
+      "lovelyspark.mcp"
+    ],
+    "title": "解释离线无线抓包和设备连接记录"
+  },
+  {
+    "id": "windows-ad",
+    "name": "windows-ad",
+    "namespace": "reverse",
+    "tier": "on-demand-forensics",
+    "domain": "host",
+    "disposition": "method-rewrite",
+    "autoDiscover": true,
+    "description": "核对 Windows 域用户、组与主机归属。按域 SID、对象 SID 和历史时间核对账户及组成员变化。",
+    "path": "resources/skills/reverse/windows-ad/SKILL.md",
+    "sha256": "1ef158468348ec1ac2911587a1f006c7890243cd68c9940395853e9cc935ce15",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "evtx",
+      "dfir_timeline"
+    ],
+    "title": "核对 Windows 域用户、组与主机归属"
+  },
+  {
+    "id": "ctf-artifact-analysis",
+    "name": "ctf-artifact-analysis",
+    "namespace": "methods",
+    "tier": "method-supplement",
+    "domain": "media",
+    "disposition": "original",
+    "autoDiscover": true,
+    "description": "检查文件内容和导出边界。同一份附件可能同时出现在导出目录、压缩包和缩略图缓存。",
+    "path": "resources/skills/methods/ctf-artifact-analysis/SKILL.md",
+    "sha256": "95b7fdb541f3f54c7aef7b85e504d6d551bd7a67bb80245daf8650b31ce14b1c",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_media",
+      "dfir_archive"
+    ],
+    "title": "检查文件内容和导出边界"
+  },
+  {
+    "id": "ctf-evidence-handoff",
+    "name": "ctf-evidence-handoff",
+    "namespace": "methods",
+    "tier": "method-supplement",
+    "domain": "report",
+    "disposition": "original",
+    "autoDiscover": true,
+    "description": "整理可复核的逐题记录。先按题号列出本轮新增的证据。",
+    "path": "resources/skills/methods/ctf-evidence-handoff/SKILL.md",
+    "sha256": "a75b329c712e922d2189ad54b331083a245b7a3a41feb0b2450e0f73216bcb17",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_verify",
+      "dfir_report"
+    ],
+    "title": "整理可复核的逐题记录"
+  },
+  {
+    "id": "ctf-static-analysis",
+    "name": "ctf-static-analysis",
+    "namespace": "methods",
+    "tier": "method-supplement",
+    "domain": "binary",
+    "disposition": "original",
+    "autoDiscover": true,
+    "description": "在不运行程序的条件下核对文件属性。区分待分析文件、安装容器和容器里的主程序。",
+    "path": "resources/skills/methods/ctf-static-analysis/SKILL.md",
+    "sha256": "246a18f1bf4638218a7da70413a818526394b0e9fa25583ab635cc2aeeaf7ee5",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "jadx",
+      "ghidra",
+      "ida",
+      "r2"
+    ],
+    "title": "在不运行程序的条件下核对文件属性"
+  },
+  {
+    "id": "ctf-trace-analysis",
+    "name": "ctf-trace-analysis",
+    "namespace": "methods",
+    "tier": "method-supplement",
+    "domain": "traffic",
+    "disposition": "original",
+    "autoDiscover": true,
+    "description": "按会话核对数据包与应用事件。先用 dfir_pcap 或 LovelySpark 查看离线 PCAP 的起止时间和捕获长度。",
+    "path": "resources/skills/methods/ctf-trace-analysis/SKILL.md",
+    "sha256": "fb258d05dd9028823eb0950bbbb075fc21e654fdd35c8df7c11315ad140efba7",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "tshark",
+      "capinfos",
+      "lovelyspark.mcp"
+    ],
+    "title": "按会话核对数据包与应用事件"
+  },
+  {
+    "id": "dfir-image-intake",
+    "name": "dfir-image-intake",
+    "namespace": "methods",
+    "tier": "method-supplement",
+    "domain": "disk",
+    "disposition": "original",
+    "autoDiscover": true,
+    "description": "为镜像登记来源和磁盘布局。从检材目录核对分段顺序、容器类型和物理文件大小。",
+    "path": "resources/skills/methods/dfir-image-intake/SKILL.md",
+    "sha256": "87cd2013faf6f7e53251ca7d030cb55173c01d1a92b9cb3f8a2d5383a50d2fe1",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_tools",
+      "honglian.cli",
+      "lovelycarve.cli"
+    ],
+    "title": "为镜像登记来源和磁盘布局"
+  },
+  {
+    "id": "dfir-parsed-result-review",
+    "name": "dfir-parsed-result-review",
+    "namespace": "methods",
+    "tier": "method-supplement",
+    "domain": "mobile",
+    "disposition": "original",
+    "autoDiscover": true,
+    "description": "核查超级取证大师 MYOS 的解析范围。复核前先记下产品案件号、检材编号、解析批次和完成状态。",
+    "path": "resources/skills/methods/dfir-parsed-result-review/SKILL.md",
+    "sha256": "d01f2bbc95a51bf3e41fa925804b0f014405835590ee7c2a1cfb6c4eaaabe520",
+    "requiredCapabilities": [
+      "myos.mcp"
+    ],
+    "optionalCapabilities": [
+      "dfir_sqlite",
+      "thunder.cli"
+    ],
+    "title": "核查超级取证大师 MYOS 的解析范围"
+  },
+  {
+    "id": "sec-alert-adjudication",
+    "name": "sec-alert-adjudication",
+    "namespace": "methods",
+    "tier": "method-supplement",
+    "domain": "audit",
+    "disposition": "original",
+    "autoDiscover": true,
+    "description": "对照告警与实际业务结果。把告警拆成检测时间、关联对象、观察值和业务结果。",
+    "path": "resources/skills/methods/sec-alert-adjudication/SKILL.md",
+    "sha256": "c1093ea8de0813c6a448da281c7b098b43e865776488c2163153cf141da918f3",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_search",
+      "dfir_timeline"
+    ],
+    "title": "对照告警与实际业务结果"
+  },
+  {
+    "id": "sec-control-change-review",
+    "name": "sec-control-change-review",
+    "namespace": "methods",
+    "tier": "method-supplement",
+    "domain": "audit",
+    "disposition": "original",
+    "autoDiscover": true,
+    "description": "从已有配置副本核对变更生效时间。给变更前后的配置副本分别编号。",
+    "path": "resources/skills/methods/sec-control-change-review/SKILL.md",
+    "sha256": "f7ca921a96a34fede563aac7afca8f49f4849d7cc93e0bbc6969788a5e609869",
+    "requiredCapabilities": [],
+    "optionalCapabilities": [
+      "dfir_search",
+      "dfir_timeline"
+    ],
+    "title": "从已有配置副本核对变更生效时间"
+  },
+  {
+    "id": "dfir-vm-simulation",
+    "name": "dfir-vm-simulation",
+    "namespace": "vm",
+    "tier": "on-demand-forensics",
+    "domain": "vm",
+    "disposition": "original",
+    "autoDiscover": true,
+    "description": "从计算机镜像通过 BootMagix 火眼仿真建立 VMware 来宾。先用 dfir_vm preflight 核对已登记镜像、火眼 Master 和 VMware，保留原账户，禁用联网与共享。",
+    "path": "resources/skills/vm/dfir-vm-simulation/SKILL.md",
+    "sha256": "614deb522b769f4f9824d22db7161203ef8ca3b84db09c48c71f7e6f35887690",
+    "requiredCapabilities": [
+      "bootmagix.cli",
+      "vmware.control"
+    ],
+    "optionalCapabilities": [
+      "ocr",
+      "dfir_artifact"
+    ],
+    "title": "从计算机镜像通过 BootMagix 火眼仿真建立 VMware 来宾"
+  },
+  {
+    "id": "dfir-vm-solving",
+    "name": "dfir-vm-solving",
+    "namespace": "vm",
+    "tier": "on-demand-forensics",
+    "domain": "vm",
+    "disposition": "original",
+    "autoDiscover": true,
+    "description": "在 VMware 来宾截图、读取应用状态并回传证据。用 dfir_vm solve 配合 background 和唯一 requestId，在 VMware 来宾采集并回传结果。",
+    "path": "resources/skills/vm/dfir-vm-solving/SKILL.md",
+    "sha256": "191147990280076fa601db36a07fd94bac9aec88f3e979b2aa6becb186e9f9c2",
+    "requiredCapabilities": [
+      "vmware.control",
+      "vm.guest"
+    ],
+    "optionalCapabilities": [
+      "ocr",
+      "dfir_artifact"
+    ],
+    "title": "在 VMware 来宾截图、读取应用状态并回传证据"
+  }
+]

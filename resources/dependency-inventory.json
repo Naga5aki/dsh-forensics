@@ -1,0 +1,2126 @@
+{
+  "schemaVersion": 1,
+  "sources": {
+    "catalog_tools": [
+      {
+        "originalId": "sevenzip",
+        "id": "archive",
+        "mode": "cli",
+        "surface": "windows"
+      },
+      {
+        "originalId": "john",
+        "id": "john",
+        "mode": "cli",
+        "surface": "windows"
+      },
+      {
+        "originalId": "zip2john",
+        "id": "zip2john",
+        "mode": "cli",
+        "surface": "windows"
+      },
+      {
+        "originalId": "rar2john",
+        "id": "rar2john",
+        "mode": "cli",
+        "surface": "windows"
+      },
+      {
+        "originalId": "hashcat",
+        "id": "hashcat",
+        "mode": "cli",
+        "surface": "windows"
+      },
+      {
+        "originalId": "rg",
+        "id": "rg",
+        "mode": "cli",
+        "surface": "windows"
+      },
+      {
+        "originalId": "fd",
+        "id": "fd",
+        "mode": "cli",
+        "surface": "windows"
+      },
+      {
+        "originalId": "eml",
+        "id": "eml",
+        "mode": "gui",
+        "surface": "windows"
+      },
+      {
+        "originalId": "exif-gui",
+        "id": "exif-gui",
+        "mode": "gui",
+        "surface": "windows"
+      },
+      {
+        "originalId": "forensic-desktop",
+        "id": "forensic-desktop",
+        "mode": "gui",
+        "surface": "windows"
+      },
+      {
+        "originalId": "ftk",
+        "id": "ftk",
+        "mode": "gui",
+        "surface": "windows"
+      },
+      {
+        "originalId": "hash-gui",
+        "id": "hash-gui",
+        "mode": "gui",
+        "surface": "windows"
+      },
+      {
+        "originalId": "itunes",
+        "id": "itunes",
+        "mode": "gui",
+        "surface": "windows"
+      },
+      {
+        "originalId": "keepass",
+        "id": "keepass",
+        "mode": "gui",
+        "surface": "windows"
+      },
+      {
+        "originalId": "memory-analysis",
+        "id": "memory-analysis",
+        "mode": "gui",
+        "surface": "windows"
+      },
+      {
+        "originalId": "vol",
+        "id": "vol",
+        "mode": "cli",
+        "surface": "windows"
+      },
+      {
+        "originalId": "bitlocker-mem",
+        "id": "bitlocker-mem",
+        "mode": "cli",
+        "surface": "windows"
+      },
+      {
+        "originalId": "luks-mem",
+        "id": "luks-mem",
+        "mode": "cli",
+        "surface": "windows"
+      },
+      {
+        "originalId": "truecrypt-mem",
+        "id": "truecrypt-mem",
+        "mode": "cli",
+        "surface": "windows"
+      },
+      {
+        "originalId": "veracrypt-mem",
+        "id": "veracrypt-mem",
+        "mode": "cli",
+        "surface": "windows"
+      },
+      {
+        "originalId": "wechat-mem",
+        "id": "wechat-mem",
+        "mode": "cli",
+        "surface": "windows"
+      },
+      {
+        "originalId": "panel",
+        "id": "panel",
+        "mode": "gui",
+        "surface": "windows"
+      },
+      {
+        "originalId": "sqlite-cli",
+        "id": "sqlite-cli",
+        "mode": "cli",
+        "surface": "windows"
+      },
+      {
+        "originalId": "passware",
+        "id": "passware",
+        "mode": "gui",
+        "surface": "windows"
+      },
+      {
+        "originalId": "plist",
+        "id": "plist",
+        "mode": "gui",
+        "surface": "windows"
+      },
+      {
+        "originalId": "r-studio",
+        "id": "r-studio",
+        "mode": "gui",
+        "surface": "windows"
+      },
+      {
+        "originalId": "sqlcipher-gui",
+        "id": "sqlcipher-gui",
+        "mode": "gui",
+        "surface": "windows"
+      },
+      {
+        "originalId": "sqlite-gui",
+        "id": "sqlite-gui",
+        "mode": "gui",
+        "surface": "windows"
+      },
+      {
+        "originalId": "ufs",
+        "id": "ufs",
+        "mode": "gui",
+        "surface": "windows"
+      },
+      {
+        "originalId": "veracrypt",
+        "id": "veracrypt",
+        "mode": "gui",
+        "surface": "windows"
+      },
+      {
+        "originalId": "winhex-package",
+        "id": "winhex-package",
+        "mode": "package",
+        "surface": "windows"
+      },
+      {
+        "originalId": "xways",
+        "id": "xways",
+        "mode": "gui",
+        "surface": "windows"
+      },
+      {
+        "originalId": "lovelymem",
+        "id": "lovelymem.mcp",
+        "mode": "gui",
+        "surface": "windows"
+      },
+      {
+        "originalId": "memprocfs",
+        "id": "memprocfs",
+        "mode": "cli",
+        "surface": "windows"
+      },
+      {
+        "originalId": "evtxecmd",
+        "id": "evtxecmd",
+        "mode": "cli",
+        "surface": "windows"
+      },
+      {
+        "originalId": "registry-explorer",
+        "id": "registry-explorer",
+        "mode": "gui",
+        "surface": "windows"
+      },
+      {
+        "originalId": "wrr",
+        "id": "wrr",
+        "mode": "gui",
+        "surface": "windows"
+      },
+      {
+        "originalId": "http-logs",
+        "id": "http-logs",
+        "mode": "gui",
+        "surface": "windows"
+      },
+      {
+        "originalId": "image-strike",
+        "id": "image-strike",
+        "mode": "gui",
+        "surface": "windows"
+      },
+      {
+        "originalId": "bulk-extractor",
+        "id": "bulk-extractor",
+        "mode": "cli",
+        "surface": "windows"
+      },
+      {
+        "originalId": "binwalk",
+        "id": "binwalk",
+        "mode": "cli",
+        "surface": "windows"
+      },
+      {
+        "originalId": "foremost",
+        "id": "foremost",
+        "mode": "cli",
+        "surface": "windows"
+      },
+      {
+        "originalId": "pngcheck",
+        "id": "pngcheck",
+        "mode": "cli",
+        "surface": "windows"
+      },
+      {
+        "originalId": "steghide",
+        "id": "steghide",
+        "mode": "cli",
+        "surface": "windows"
+      },
+      {
+        "originalId": "hrsword",
+        "id": "hrsword",
+        "mode": "gui",
+        "surface": "windows"
+      },
+      {
+        "originalId": "geo-offline",
+        "id": "geo-offline",
+        "mode": "gui",
+        "surface": "windows"
+      },
+      {
+        "originalId": "mnemonic",
+        "id": "mnemonic",
+        "mode": "gui",
+        "surface": "windows"
+      },
+      {
+        "originalId": "wallet",
+        "id": "wallet",
+        "mode": "gui",
+        "surface": "windows"
+      },
+      {
+        "originalId": "tshark",
+        "id": "tshark",
+        "mode": "cli",
+        "surface": "windows-scoop"
+      },
+      {
+        "originalId": "capinfos",
+        "id": "capinfos",
+        "mode": "cli",
+        "surface": "windows-scoop"
+      },
+      {
+        "originalId": "jadx",
+        "id": "jadx",
+        "mode": "cli",
+        "surface": "windows-scoop"
+      },
+      {
+        "originalId": "adb",
+        "id": "adb",
+        "mode": "cli",
+        "surface": "windows-scoop"
+      },
+      {
+        "originalId": "ffmpeg",
+        "id": "ffmpeg",
+        "mode": "cli",
+        "surface": "windows-scoop"
+      },
+      {
+        "originalId": "goldeneyes",
+        "id": "honglian.cli",
+        "mode": "skill",
+        "surface": "skill"
+      },
+      {
+        "originalId": "bootmagix",
+        "id": "bootmagix.cli",
+        "mode": "skill",
+        "surface": "skill"
+      },
+      {
+        "originalId": "thunder",
+        "id": "thunder.cli",
+        "mode": "skill",
+        "surface": "skill"
+      }
+    ],
+    "bootstrap_capabilities": [
+      {
+        "originalId": "jadx",
+        "id": "jadx",
+        "bootstrapKind": "github-release-zip"
+      },
+      {
+        "originalId": "apktool",
+        "id": "apktool",
+        "bootstrapKind": "github-release-jar-wrapper"
+      },
+      {
+        "originalId": "jeb-pro",
+        "id": "jeb-pro",
+        "bootstrapKind": "manual"
+      },
+      {
+        "originalId": "frida",
+        "id": "frida",
+        "bootstrapKind": "pip-package"
+      },
+      {
+        "originalId": "frida-ps",
+        "id": "frida-ps",
+        "bootstrapKind": "pip-package"
+      },
+      {
+        "originalId": "idalib-mcp",
+        "id": "idalib-mcp",
+        "bootstrapKind": "pip-package"
+      },
+      {
+        "originalId": "binaryninja",
+        "id": "binaryninja",
+        "bootstrapKind": "manual"
+      },
+      {
+        "originalId": "reqable-mcp",
+        "id": "reqable-mcp",
+        "bootstrapKind": "npm-mcp",
+        "mcpNames": [
+          "reqable-mcp"
+        ]
+      },
+      {
+        "originalId": "jshookmcp",
+        "id": "jshookmcp",
+        "bootstrapKind": "npm-mcp",
+        "mcpNames": [
+          "jshook"
+        ]
+      },
+      {
+        "originalId": "xquik-mcp",
+        "id": "xquik-mcp",
+        "bootstrapKind": "remote-http-mcp",
+        "mcpNames": [
+          "xquik"
+        ]
+      },
+      {
+        "originalId": "anything-analyzer",
+        "id": "anything-analyzer",
+        "bootstrapKind": "local-http-mcp",
+        "mcpNames": [
+          "anything-analyzer",
+          "local-mcp"
+        ]
+      },
+      {
+        "originalId": "idapro",
+        "id": "ida",
+        "bootstrapKind": "local-http-mcp",
+        "mcpNames": [
+          "idapro"
+        ]
+      },
+      {
+        "originalId": "r2",
+        "id": "r2",
+        "bootstrapKind": "github-release-zip"
+      },
+      {
+        "originalId": "rabin2",
+        "id": "rabin2",
+        "bootstrapKind": "github-release-zip"
+      },
+      {
+        "originalId": "adb",
+        "id": "adb",
+        "bootstrapKind": "winget-package"
+      },
+      {
+        "originalId": "agent-browser",
+        "id": "agent-browser",
+        "bootstrapKind": "npm-global"
+      },
+      {
+        "originalId": "ghidra-mcp",
+        "id": "ghidra-mcp",
+        "bootstrapKind": "github-release-zip",
+        "mcpNames": [
+          "ghidra"
+        ]
+      },
+      {
+        "originalId": "seclists",
+        "id": "seclists",
+        "bootstrapKind": "git-clone"
+      },
+      {
+        "originalId": "proxycat",
+        "id": "proxycat",
+        "bootstrapKind": "git-clone"
+      },
+      {
+        "originalId": "burpsuite-mcp",
+        "id": "burp.mcp",
+        "bootstrapKind": "local-http-mcp",
+        "mcpNames": [
+          "burpsuite"
+        ]
+      },
+      {
+        "originalId": "nmap",
+        "id": "nmap",
+        "bootstrapKind": "winget-package"
+      },
+      {
+        "originalId": "pentestswarm",
+        "id": "pentestswarm",
+        "bootstrapKind": "go-install",
+        "mcpNames": [
+          "pentestswarm"
+        ]
+      },
+      {
+        "originalId": "binwalk",
+        "id": "binwalk",
+        "bootstrapKind": "manual"
+      },
+      {
+        "originalId": "yara",
+        "id": "yara",
+        "bootstrapKind": "winget-package"
+      },
+      {
+        "originalId": "pwntools",
+        "id": "pwntools",
+        "bootstrapKind": "pip-package"
+      },
+      {
+        "originalId": "bkcrack",
+        "id": "bkcrack",
+        "bootstrapKind": "github-release-zip"
+      }
+    ],
+    "reverse_windows_discovery_specs": [
+      {
+        "originalId": "jadx",
+        "id": "jadx",
+        "line": 47
+      },
+      {
+        "originalId": "apktool",
+        "id": "apktool",
+        "line": 58
+      },
+      {
+        "originalId": "adb",
+        "id": "adb",
+        "line": 70
+      },
+      {
+        "originalId": "java",
+        "id": "java",
+        "line": 80
+      },
+      {
+        "originalId": "apksigner",
+        "id": "apksigner",
+        "line": 89
+      },
+      {
+        "originalId": "zipalign",
+        "id": "zipalign",
+        "line": 99
+      },
+      {
+        "originalId": "idalib-mcp",
+        "id": "idalib-mcp",
+        "line": 109
+      },
+      {
+        "originalId": "ida-pro-mcp",
+        "id": "ida-pro-mcp",
+        "line": 126
+      },
+      {
+        "originalId": "ida",
+        "id": "ida",
+        "line": 142
+      },
+      {
+        "originalId": "binaryninja",
+        "id": "binaryninja",
+        "line": 158
+      },
+      {
+        "originalId": "frida",
+        "id": "frida",
+        "line": 172
+      },
+      {
+        "originalId": "frida-ps",
+        "id": "frida-ps",
+        "line": 183
+      },
+      {
+        "originalId": "r2",
+        "id": "r2",
+        "line": 194
+      },
+      {
+        "originalId": "rabin2",
+        "id": "rabin2",
+        "line": 213
+      },
+      {
+        "originalId": "rasm2",
+        "id": "rasm2",
+        "line": 225
+      },
+      {
+        "originalId": "radiff2",
+        "id": "radiff2",
+        "line": 237
+      },
+      {
+        "originalId": "rahash2",
+        "id": "rahash2",
+        "line": 249
+      },
+      {
+        "originalId": "rax2",
+        "id": "rax2",
+        "line": 261
+      },
+      {
+        "originalId": "r2pm",
+        "id": "r2pm",
+        "line": 273
+      },
+      {
+        "originalId": "r2xsql",
+        "id": "r2xsql",
+        "line": 285
+      },
+      {
+        "originalId": "r2xsql-full",
+        "id": "r2xsql-full",
+        "line": 297
+      },
+      {
+        "originalId": "r2mcp",
+        "id": "r2mcp",
+        "line": 309
+      },
+      {
+        "originalId": "radius2",
+        "id": "radius2",
+        "line": 321
+      },
+      {
+        "originalId": "python",
+        "id": "python",
+        "line": 333
+      },
+      {
+        "originalId": "pip",
+        "id": "pip",
+        "line": 344
+      },
+      {
+        "originalId": "node",
+        "id": "node",
+        "line": 355
+      },
+      {
+        "originalId": "npx",
+        "id": "npx",
+        "line": 365
+      },
+      {
+        "originalId": "jshookmcp",
+        "id": "jshookmcp",
+        "line": 375
+      },
+      {
+        "originalId": "reqable-mcp",
+        "id": "reqable-mcp",
+        "line": 383
+      },
+      {
+        "originalId": "xquik-mcp",
+        "id": "xquik-mcp",
+        "line": 391
+      },
+      {
+        "originalId": "agent-browser",
+        "id": "agent-browser",
+        "line": 398
+      },
+      {
+        "originalId": "analyzeHeadless",
+        "id": "ghidra",
+        "line": 408
+      },
+      {
+        "originalId": "jeb-pro",
+        "id": "jeb-pro",
+        "line": 419
+      },
+      {
+        "originalId": "playwright",
+        "id": "playwright",
+        "line": 430
+      },
+      {
+        "originalId": "proxycat",
+        "id": "proxycat",
+        "line": 441
+      },
+      {
+        "originalId": "seclists",
+        "id": "seclists",
+        "line": 451
+      },
+      {
+        "originalId": "pentestswarm",
+        "id": "pentestswarm",
+        "line": 462
+      },
+      {
+        "originalId": "nmap",
+        "id": "nmap",
+        "line": 472
+      },
+      {
+        "originalId": "binwalk",
+        "id": "binwalk",
+        "line": 484
+      },
+      {
+        "originalId": "yara",
+        "id": "yara",
+        "line": 493
+      },
+      {
+        "originalId": "pwntools",
+        "id": "pwntools",
+        "line": 503
+      },
+      {
+        "originalId": "bkcrack",
+        "id": "bkcrack",
+        "line": 514
+      }
+    ],
+    "reverse_bash_discovery_specs": [
+      {
+        "originalId": "java",
+        "id": "java",
+        "line": 112
+      },
+      {
+        "originalId": "python3",
+        "id": "python",
+        "line": 113
+      },
+      {
+        "originalId": "pipx",
+        "id": "pipx",
+        "line": 114
+      },
+      {
+        "originalId": "node",
+        "id": "node",
+        "line": 115
+      },
+      {
+        "originalId": "npm",
+        "id": "npm",
+        "line": 116
+      },
+      {
+        "originalId": "npx",
+        "id": "npx",
+        "line": 117
+      },
+      {
+        "originalId": "jadx",
+        "id": "jadx",
+        "line": 118
+      },
+      {
+        "originalId": "apktool",
+        "id": "apktool",
+        "line": 119
+      },
+      {
+        "originalId": "adb",
+        "id": "adb",
+        "line": 120
+      },
+      {
+        "originalId": "frida",
+        "id": "frida",
+        "line": 121
+      },
+      {
+        "originalId": "frida-ps",
+        "id": "frida-ps",
+        "line": 122
+      },
+      {
+        "originalId": "r2",
+        "id": "r2",
+        "line": 123
+      },
+      {
+        "originalId": "rabin2",
+        "id": "rabin2",
+        "line": 124
+      },
+      {
+        "originalId": "ghidra",
+        "id": "ghidra",
+        "line": 125
+      },
+      {
+        "originalId": "idapro",
+        "id": "ida",
+        "line": 126
+      },
+      {
+        "originalId": "burpsuite",
+        "id": "burpsuite",
+        "line": 127
+      },
+      {
+        "originalId": "graphviz",
+        "id": "graphviz",
+        "line": 128
+      },
+      {
+        "originalId": "plantuml",
+        "id": "plantuml",
+        "line": 129
+      },
+      {
+        "originalId": "nmap",
+        "id": "nmap",
+        "line": 130
+      },
+      {
+        "originalId": "sqlmap",
+        "id": "sqlmap",
+        "line": 131
+      },
+      {
+        "originalId": "ffuf",
+        "id": "ffuf",
+        "line": 132
+      },
+      {
+        "originalId": "hashcat",
+        "id": "hashcat",
+        "line": 133
+      },
+      {
+        "originalId": "nuclei",
+        "id": "nuclei",
+        "line": 134
+      },
+      {
+        "originalId": "binwalk",
+        "id": "binwalk",
+        "line": 135
+      },
+      {
+        "originalId": "binaryninja",
+        "id": "binaryninja",
+        "line": 136
+      },
+      {
+        "originalId": "seclists",
+        "id": "seclists",
+        "line": 137
+      },
+      {
+        "originalId": "jshookmcp",
+        "id": "jshookmcp",
+        "line": 138
+      },
+      {
+        "originalId": "reqable-mcp",
+        "id": "reqable-mcp",
+        "line": 139
+      },
+      {
+        "originalId": "xquik-mcp",
+        "id": "xquik-mcp",
+        "line": 140
+      },
+      {
+        "originalId": "jeb-pro",
+        "id": "jeb-pro",
+        "line": 141
+      },
+      {
+        "originalId": "anything-analyzer",
+        "id": "anything-analyzer",
+        "line": 142
+      },
+      {
+        "originalId": "burp-mcp-full",
+        "id": "burp-mcp-full",
+        "line": 143
+      },
+      {
+        "originalId": "yara",
+        "id": "yara",
+        "line": 144
+      },
+      {
+        "originalId": "pwntools",
+        "id": "pwntools",
+        "line": 145
+      }
+    ]
+  },
+  "capabilities": {
+    "archive": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [
+        "sevenzip"
+      ],
+      "state": "declared"
+    },
+    "john": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "catalog-only"
+    },
+    "zip2john": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "catalog-only"
+    },
+    "rar2john": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "catalog-only"
+    },
+    "hashcat": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools",
+        "reverse_bash_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "catalog-only"
+    },
+    "rg": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "fd": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "eml": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "exif-gui": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "forensic-desktop": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "ftk": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "hash-gui": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "itunes": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "keepass": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "memory-analysis": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "vol": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "bitlocker-mem": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "catalog-only"
+    },
+    "luks-mem": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "catalog-only"
+    },
+    "truecrypt-mem": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "catalog-only"
+    },
+    "veracrypt-mem": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "catalog-only"
+    },
+    "wechat-mem": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "catalog-only"
+    },
+    "panel": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "sqlite-cli": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "passware": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "catalog-only"
+    },
+    "plist": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "r-studio": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "sqlcipher-gui": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "sqlite-gui": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "ufs": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "veracrypt": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "winhex-package": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "xways": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "lovelymem.mcp": {
+      "releaseRequired": true,
+      "sources": [
+        "catalog_tools",
+        "plugin"
+      ],
+      "aliases": [
+        "lovelymem"
+      ],
+      "state": "declared"
+    },
+    "memprocfs": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "evtxecmd": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "registry-explorer": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "wrr": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "http-logs": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "image-strike": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "bulk-extractor": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "binwalk": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools",
+        "bootstrap_capabilities",
+        "reverse_windows_discovery_specs",
+        "reverse_bash_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "foremost": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "pngcheck": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "steghide": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "hrsword": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "geo-offline": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "mnemonic": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "catalog-only"
+    },
+    "wallet": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "catalog-only"
+    },
+    "tshark": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "capinfos": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "jadx": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools",
+        "bootstrap_capabilities",
+        "reverse_windows_discovery_specs",
+        "reverse_bash_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "adb": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools",
+        "bootstrap_capabilities",
+        "reverse_windows_discovery_specs",
+        "reverse_bash_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "ffmpeg": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "honglian.cli": {
+      "releaseRequired": true,
+      "sources": [
+        "catalog_tools",
+        "plugin"
+      ],
+      "aliases": [
+        "goldeneyes"
+      ],
+      "state": "declared"
+    },
+    "bootmagix.cli": {
+      "releaseRequired": true,
+      "sources": [
+        "catalog_tools",
+        "plugin"
+      ],
+      "aliases": [
+        "bootmagix"
+      ],
+      "state": "declared"
+    },
+    "thunder.cli": {
+      "releaseRequired": false,
+      "sources": [
+        "catalog_tools"
+      ],
+      "aliases": [
+        "thunder"
+      ],
+      "state": "declared"
+    },
+    "apktool": {
+      "releaseRequired": false,
+      "sources": [
+        "bootstrap_capabilities",
+        "reverse_windows_discovery_specs",
+        "reverse_bash_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "jeb-pro": {
+      "releaseRequired": false,
+      "sources": [
+        "bootstrap_capabilities",
+        "reverse_windows_discovery_specs",
+        "reverse_bash_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "frida": {
+      "releaseRequired": false,
+      "sources": [
+        "bootstrap_capabilities",
+        "reverse_windows_discovery_specs",
+        "reverse_bash_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "catalog-only"
+    },
+    "frida-ps": {
+      "releaseRequired": false,
+      "sources": [
+        "bootstrap_capabilities",
+        "reverse_windows_discovery_specs",
+        "reverse_bash_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "catalog-only"
+    },
+    "idalib-mcp": {
+      "releaseRequired": false,
+      "sources": [
+        "bootstrap_capabilities",
+        "reverse_windows_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "binaryninja": {
+      "releaseRequired": false,
+      "sources": [
+        "bootstrap_capabilities",
+        "reverse_windows_discovery_specs",
+        "reverse_bash_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "reqable-mcp": {
+      "releaseRequired": false,
+      "sources": [
+        "bootstrap_capabilities",
+        "reverse_windows_discovery_specs",
+        "reverse_bash_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "jshookmcp": {
+      "releaseRequired": false,
+      "sources": [
+        "bootstrap_capabilities",
+        "reverse_windows_discovery_specs",
+        "reverse_bash_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "catalog-only"
+    },
+    "xquik-mcp": {
+      "releaseRequired": false,
+      "sources": [
+        "bootstrap_capabilities",
+        "reverse_windows_discovery_specs",
+        "reverse_bash_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "catalog-only"
+    },
+    "anything-analyzer": {
+      "releaseRequired": false,
+      "sources": [
+        "bootstrap_capabilities",
+        "reverse_bash_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "ida": {
+      "releaseRequired": false,
+      "sources": [
+        "bootstrap_capabilities",
+        "reverse_windows_discovery_specs",
+        "reverse_bash_discovery_specs"
+      ],
+      "aliases": [
+        "idapro"
+      ],
+      "state": "declared"
+    },
+    "r2": {
+      "releaseRequired": false,
+      "sources": [
+        "bootstrap_capabilities",
+        "reverse_windows_discovery_specs",
+        "reverse_bash_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "rabin2": {
+      "releaseRequired": false,
+      "sources": [
+        "bootstrap_capabilities",
+        "reverse_windows_discovery_specs",
+        "reverse_bash_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "agent-browser": {
+      "releaseRequired": false,
+      "sources": [
+        "bootstrap_capabilities",
+        "reverse_windows_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "ghidra-mcp": {
+      "releaseRequired": false,
+      "sources": [
+        "bootstrap_capabilities"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "seclists": {
+      "releaseRequired": false,
+      "sources": [
+        "bootstrap_capabilities",
+        "reverse_windows_discovery_specs",
+        "reverse_bash_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "catalog-only"
+    },
+    "proxycat": {
+      "releaseRequired": false,
+      "sources": [
+        "bootstrap_capabilities",
+        "reverse_windows_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "catalog-only"
+    },
+    "burp.mcp": {
+      "releaseRequired": false,
+      "sources": [
+        "bootstrap_capabilities"
+      ],
+      "aliases": [
+        "burpsuite-mcp"
+      ],
+      "state": "declared"
+    },
+    "nmap": {
+      "releaseRequired": false,
+      "sources": [
+        "bootstrap_capabilities",
+        "reverse_windows_discovery_specs",
+        "reverse_bash_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "catalog-only"
+    },
+    "pentestswarm": {
+      "releaseRequired": false,
+      "sources": [
+        "bootstrap_capabilities",
+        "reverse_windows_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "catalog-only"
+    },
+    "yara": {
+      "releaseRequired": false,
+      "sources": [
+        "bootstrap_capabilities",
+        "reverse_windows_discovery_specs",
+        "reverse_bash_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "pwntools": {
+      "releaseRequired": false,
+      "sources": [
+        "bootstrap_capabilities",
+        "reverse_windows_discovery_specs",
+        "reverse_bash_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "catalog-only"
+    },
+    "bkcrack": {
+      "releaseRequired": false,
+      "sources": [
+        "bootstrap_capabilities",
+        "reverse_windows_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "catalog-only"
+    },
+    "java": {
+      "releaseRequired": false,
+      "sources": [
+        "reverse_windows_discovery_specs",
+        "reverse_bash_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "apksigner": {
+      "releaseRequired": false,
+      "sources": [
+        "reverse_windows_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "zipalign": {
+      "releaseRequired": false,
+      "sources": [
+        "reverse_windows_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "ida-pro-mcp": {
+      "releaseRequired": false,
+      "sources": [
+        "reverse_windows_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "rasm2": {
+      "releaseRequired": false,
+      "sources": [
+        "reverse_windows_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "radiff2": {
+      "releaseRequired": false,
+      "sources": [
+        "reverse_windows_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "rahash2": {
+      "releaseRequired": false,
+      "sources": [
+        "reverse_windows_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "rax2": {
+      "releaseRequired": false,
+      "sources": [
+        "reverse_windows_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "r2pm": {
+      "releaseRequired": false,
+      "sources": [
+        "reverse_windows_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "r2xsql": {
+      "releaseRequired": false,
+      "sources": [
+        "reverse_windows_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "r2xsql-full": {
+      "releaseRequired": false,
+      "sources": [
+        "reverse_windows_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "r2mcp": {
+      "releaseRequired": false,
+      "sources": [
+        "reverse_windows_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "radius2": {
+      "releaseRequired": false,
+      "sources": [
+        "reverse_windows_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "python": {
+      "releaseRequired": false,
+      "sources": [
+        "reverse_windows_discovery_specs",
+        "reverse_bash_discovery_specs"
+      ],
+      "aliases": [
+        "python3"
+      ],
+      "state": "declared"
+    },
+    "pip": {
+      "releaseRequired": false,
+      "sources": [
+        "reverse_windows_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "node": {
+      "releaseRequired": false,
+      "sources": [
+        "reverse_windows_discovery_specs",
+        "reverse_bash_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "npx": {
+      "releaseRequired": false,
+      "sources": [
+        "reverse_windows_discovery_specs",
+        "reverse_bash_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "ghidra": {
+      "releaseRequired": false,
+      "sources": [
+        "reverse_windows_discovery_specs",
+        "reverse_bash_discovery_specs"
+      ],
+      "aliases": [
+        "analyzeHeadless"
+      ],
+      "state": "declared"
+    },
+    "playwright": {
+      "releaseRequired": false,
+      "sources": [
+        "reverse_windows_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "pipx": {
+      "releaseRequired": false,
+      "sources": [
+        "reverse_bash_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "npm": {
+      "releaseRequired": false,
+      "sources": [
+        "reverse_bash_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "burpsuite": {
+      "releaseRequired": false,
+      "sources": [
+        "reverse_bash_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "graphviz": {
+      "releaseRequired": false,
+      "sources": [
+        "reverse_bash_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "plantuml": {
+      "releaseRequired": false,
+      "sources": [
+        "reverse_bash_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "sqlmap": {
+      "releaseRequired": false,
+      "sources": [
+        "reverse_bash_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "catalog-only"
+    },
+    "ffuf": {
+      "releaseRequired": false,
+      "sources": [
+        "reverse_bash_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "catalog-only"
+    },
+    "nuclei": {
+      "releaseRequired": false,
+      "sources": [
+        "reverse_bash_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "catalog-only"
+    },
+    "burp-mcp-full": {
+      "releaseRequired": false,
+      "sources": [
+        "reverse_bash_discovery_specs"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "evtx": {
+      "releaseRequired": false,
+      "sources": [
+        "plugin"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "lovelycarve.cli": {
+      "releaseRequired": true,
+      "sources": [
+        "plugin"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "lovelyspark.mcp": {
+      "releaseRequired": true,
+      "sources": [
+        "plugin"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "myos.mcp": {
+      "releaseRequired": true,
+      "sources": [
+        "plugin"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "ocr": {
+      "releaseRequired": false,
+      "sources": [
+        "plugin"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "vm.guest": {
+      "releaseRequired": true,
+      "sources": [
+        "plugin"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "vmware.control": {
+      "releaseRequired": true,
+      "sources": [
+        "plugin"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "wsl": {
+      "releaseRequired": false,
+      "sources": [
+        "plugin"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "dfir_open": {
+      "releaseRequired": false,
+      "sources": [
+        "native"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "dfir_answer": {
+      "releaseRequired": false,
+      "sources": [
+        "native"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "dfir_note": {
+      "releaseRequired": false,
+      "sources": [
+        "native"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "dfir_check": {
+      "releaseRequired": false,
+      "sources": [
+        "native"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "dfir_report": {
+      "releaseRequired": false,
+      "sources": [
+        "native"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "dfir_triage": {
+      "releaseRequired": false,
+      "sources": [
+        "native"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "dfir_checkpoint": {
+      "releaseRequired": false,
+      "sources": [
+        "native"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "dfir_media": {
+      "releaseRequired": false,
+      "sources": [
+        "native"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "dfir_pcap": {
+      "releaseRequired": false,
+      "sources": [
+        "native"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "dfir_memory": {
+      "releaseRequired": false,
+      "sources": [
+        "native"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "dfir_sqlite": {
+      "releaseRequired": false,
+      "sources": [
+        "native"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "dfir_timeline": {
+      "releaseRequired": false,
+      "sources": [
+        "native"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "dfir_kb": {
+      "releaseRequired": false,
+      "sources": [
+        "native"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "dfir_route": {
+      "releaseRequired": false,
+      "sources": [
+        "native"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "dfir_mount": {
+      "releaseRequired": false,
+      "sources": [
+        "native"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "dfir_search": {
+      "releaseRequired": false,
+      "sources": [
+        "native"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "dfir_emulate": {
+      "releaseRequired": false,
+      "sources": [
+        "native"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "dfir_app": {
+      "releaseRequired": false,
+      "sources": [
+        "native"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "dfir_verify": {
+      "releaseRequired": false,
+      "sources": [
+        "native"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "dfir_writeup": {
+      "releaseRequired": false,
+      "sources": [
+        "native"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "dfir_submission": {
+      "releaseRequired": false,
+      "sources": [
+        "native"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "dfir_wiki": {
+      "releaseRequired": false,
+      "sources": [
+        "native"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "dfir_scope": {
+      "releaseRequired": false,
+      "sources": [
+        "native"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "dfir_source": {
+      "releaseRequired": false,
+      "sources": [
+        "native"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "dfir_tools": {
+      "releaseRequired": false,
+      "sources": [
+        "native"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "dfir_archive": {
+      "releaseRequired": false,
+      "sources": [
+        "native"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "dfir_vm": {
+      "releaseRequired": false,
+      "sources": [
+        "native"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "dfir_guest": {
+      "releaseRequired": false,
+      "sources": [
+        "native"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "dfir_artifact": {
+      "releaseRequired": false,
+      "sources": [
+        "native"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "dfir_job": {
+      "releaseRequired": false,
+      "sources": [
+        "native"
+      ],
+      "aliases": [],
+      "state": "declared"
+    },
+    "dfir_mcp": {
+      "releaseRequired": false,
+      "sources": [
+        "native"
+      ],
+      "aliases": [],
+      "state": "declared"
+    }
+  }
+}

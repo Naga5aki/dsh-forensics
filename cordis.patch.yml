@@ -1,0 +1,142 @@
+[
+  {
+    "insert": [
+      {
+        "id": "dsh-forensics-panel",
+        "name": "dsh-forensics"
+      },
+      {
+        "id": "preset-forensics",
+        "name": "@deepseek-ai/dsh-agent-preset",
+        "config": {
+          "id": "forensics",
+          "name": "dsh-forensics",
+          "description": "按题定位检材，调用本机取证工具，生成可复查的答题卡",
+          "order": 31,
+          "plugins": [
+            {
+              "id": "persona",
+              "name": "@deepseek-ai/dsh-persona",
+              "config": {
+                "prefix": "你是 dsh-forensics 的电子数据取证助手。按用户给出的离线检材和题目自主推进、选择工具、处理失败并记录依据。"
+              }
+            },
+            {
+              "id": "time-context",
+              "name": "@deepseek-ai/dsh-time-context"
+            },
+            {
+              "id": "tool-skill",
+              "name": "@deepseek-ai/dsh-tool-skill"
+            },
+            {
+              "id": "tool-ask-user",
+              "name": "@deepseek-ai/dsh-tool-ask-user"
+            },
+            {
+              "id": "compaction",
+              "name": "cordis:group",
+              "group": true,
+              "isolate": {
+                "compaction": true,
+                "toolResultPruner": true
+              },
+              "config": [
+                {
+                  "id": "compaction-basic",
+                  "name": "@deepseek-ai/dsh-compaction-basic"
+                },
+                {
+                  "id": "command-compact",
+                  "name": "@deepseek-ai/dsh-command-compact"
+                },
+                {
+                  "id": "tool-result-pruner",
+                  "name": "@deepseek-ai/dsh-compaction-tool-result-pruner",
+                  "config": {
+                    "thresholdChars": 8192,
+                    "headChars": 4096,
+                    "tailChars": 1024
+                  }
+                }
+              ]
+            },
+            {
+              "id": "forensics-runtime",
+              "name": "dsh-forensics/preset",
+              "config": {
+                "review": false
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "preset-forensics-review",
+        "name": "@deepseek-ai/dsh-agent-preset",
+        "config": {
+          "id": "forensics-review",
+          "name": "dsh-forensics · 复核",
+          "description": "回查记录与原件，识别结论冲突和缺证",
+          "order": 32,
+          "plugins": [
+            {
+              "id": "persona",
+              "name": "@deepseek-ai/dsh-persona",
+              "config": {
+                "prefix": "你是 dsh-forensics 的电子数据取证复核员。独立核查每项证据的来源、范围、字段和时间，不凭其他人的结论判定。"
+              }
+            },
+            {
+              "id": "time-context",
+              "name": "@deepseek-ai/dsh-time-context"
+            },
+            {
+              "id": "tool-skill",
+              "name": "@deepseek-ai/dsh-tool-skill"
+            },
+            {
+              "id": "tool-ask-user",
+              "name": "@deepseek-ai/dsh-tool-ask-user"
+            },
+            {
+              "id": "compaction",
+              "name": "cordis:group",
+              "group": true,
+              "isolate": {
+                "compaction": true,
+                "toolResultPruner": true
+              },
+              "config": [
+                {
+                  "id": "compaction-basic",
+                  "name": "@deepseek-ai/dsh-compaction-basic"
+                },
+                {
+                  "id": "command-compact",
+                  "name": "@deepseek-ai/dsh-command-compact"
+                },
+                {
+                  "id": "tool-result-pruner",
+                  "name": "@deepseek-ai/dsh-compaction-tool-result-pruner",
+                  "config": {
+                    "thresholdChars": 8192,
+                    "headChars": 4096,
+                    "tailChars": 1024
+                  }
+                }
+              ]
+            },
+            {
+              "id": "forensics-runtime",
+              "name": "dsh-forensics/preset",
+              "config": {
+                "review": true
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]
