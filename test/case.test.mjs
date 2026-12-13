@@ -102,6 +102,23 @@ test('jobs complete and persist, metadata cannot become evidence',async t=>{
   const r=await call('job',{jobId,action:'output'})
   await assert.rejects(call('answer',{questionId:'1',answer:'null',basis:'x',references:[{artifactId:r.artifactId,quote:'null'}]}))
 })
+test('concurrent polls distinguish short jobs from orphaned journal entries',async t=>{
+  const {call,open,dataDir}=await fixture(t)
+  const {caseId}=await open()
+  const orphan='00000000-0000-4000-8000-000000000001'
+  await fs.appendFile(join(dataDir,caseId,'jobs.jsonl'),JSON.stringify({jobId:orphan,status:'running'})+'\n')
+  assert.equal((await call('job',{jobId:orphan})).status,'interrupted')
+  for(let n=0;n<10;n++){
+    const job=await call('search',{background:true,evidenceId:'ev-1',query:'编号'+n})
+    let states
+    for(let i=0;i<32;i++){
+      states=await Promise.all(Array.from({length:5},()=>call('job',{jobId:job.jobId})))
+      assert(states.every(x=>['running','completed'].includes(x.status)))
+      if(states.every(x=>x.status==='completed'))break
+    }
+    assert(states.every(x=>x.status==='completed'&&x.artifactId))
+  }
+})
 test('directory files cannot bypass sensitive paths',async t=>{
  const {workspace,call}=await fixture(t)
  await fs.mkdir(join(workspace,'e'))

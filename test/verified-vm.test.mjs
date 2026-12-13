@@ -207,6 +207,42 @@ test('fixed console comparisons preserve Tesseract warnings and never invent mis
  for(const file of [Buffer.alloc(80),Buffer.from('invalid'),null,Buffer.from('89504e470d0a1a0a'.repeat(11),'hex')])
    assert.deepEqual(verifierFields(file),{})
 })
+test('a recorded power row requires a unique matching partition, signature and state',async()=>{
+ const {crossCheckConsole}=await import('../lib/vm/console-grid.js')
+ const {compareScreen}=await import('../lib/vm/screen-ocr.js')
+ const item={index:3,swap:{state:'Hibernate (S4)',signature:'S2SUSPEND'}}
+ const output={layout:{partitions:[item]}}
+ const screen=compareScreen('P3   S2SUSPEND   unreadable',output)
+ const field={index:3,signature:'S2SUSPEND',state:'Hibernate (S4)'}
+ const check=(overrides={},model=output,ocr=screen)=>crossCheckConsole(ocr,model,{power:{...field,...overrides}}).checks[0]
+ assert.equal(screen.checks[0].state,'unreadable')
+ assert.deepEqual(check(),{key:'powerState',state:'match',reader:'console-8x16',tesseractState:'unreadable',value:item.swap.state})
+ for(const bad of [{index:4},{signature:'ULSUSPEND'},{state:'unrecognized'}]){
+   assert.equal(check(bad).state,'different')
+   assert.equal(check(bad).value,undefined)
+ }
+ assert.deepEqual(check({},{layout:{partitions:[item,item]}}),screen.checks[0])
+ assert.deepEqual(check({},{layout:{partitions:[{index:3,swap:{state:item.swap.state}}]}}),screen.checks[0])
+ const conflict={...screen,checks:[{key:'powerState',state:'different'}]}
+ assert.deepEqual(check({},output,conflict),conflict.checks[0])
+ const locked=compareScreen('Password: _',output)
+ assert.deepEqual(crossCheckConsole(locked,output,{power:field}),locked)
+ assert.deepEqual(crossCheckConsole(screen,output,{}),screen)
+})
+
+test('a verifier screen without a requested digest can corroborate the swap header',
+ {skip:!process.env.DFIR_SAMPLE_VM_SWAP_SCREEN},async()=>{
+  const {verifierFields}=await import('../lib/vm/console-grid.js')
+  const data=await readFile(process.env.DFIR_SAMPLE_VM_SWAP_SCREEN)
+  const fields=verifierFields(data)
+  assert.equal(fields.partitionSha256,undefined)
+  assert.ok(Number.isSafeInteger(fields.power?.index)&&fields.power.index>0)
+  assert.match(fields.power.signature,/^(?:S[12]|UL)SUSPEND$/)
+  assert.equal(fields.power.state,'Hibernate (S4)')
+  assert.match(fields.raidLevel,/^RAID \d{1,2}$/)
+  assert.deepEqual(verifierFields(data.subarray(0,-1)),{})
+})
+
 test('approved Workstation verifier PNG decodes before any expected answer is supplied',
  {skip:!process.env.DFIR_SAMPLE_VM_SCREEN},async()=>{
  const {verifierFields}=await import('../lib/vm/console-grid.js')
@@ -219,4 +255,52 @@ test('approved Workstation verifier PNG decodes before any expected answer is su
  const mutated=Buffer.from(bytes)
  mutated[55]^=1
  assert.deepEqual(verifierFields(mutated),{})
+})
+
+test('protected preflight distinguishes an offline BootMagix mount, chain drift, busy and ready without starting a guest',
+ {skip:process.platform!=='win32'||process.env.DFIR_TEST_NATIVE!=='1'},async t=>{
+  const {mkdir}=await import('node:fs/promises')
+  const {createVmApi}=await import('../lib/vm.js')
+  const {isolatedText}=await import('../lib/vm/chain.js')
+  const {fileIdentity}=await import('../lib/vm/guard.js')
+  const root=await temp(t),app=process.env.APPDATA
+  const top=join(root,'BootMagix','MountPoint','abcdef1234')
+  const file=join(root,'subject.E01'),dir=join(root,id),vmx=join(dir,'vm.vmx'),workRoot=join(root,'workspace')
+  const raw=join(top,'subject.dd'),data=Buffer.alloc(512,42)
+  for(const folder of [dir,top,workRoot])await mkdir(folder,{recursive:true})
+  await writeFile(file,data)
+  const env={available:true,cliSha256:digest('cli'),masterSha256:digest('master'),masterRunning:true}
+  const config=isolatedText('displayName = "'+id+'"\nnvme0:0.fileName = "disk0-000001.vmdk"\n',id)
+  await writeFile(vmx,config)
+  const base='CID=01234567\nparentCID=ffffffff\ncreateType="monolithicFlat"\nRDONLY 1 FLAT "'+raw+'" 0\n'
+  await writeFile(join(dir,'disk0.vmdk'),base)
+  const child=Buffer.alloc(1024)
+  child.write('KDMV');child.writeBigUInt64LE(1n,12);child.writeBigUInt64LE(1n,28);child.writeBigUInt64LE(1n,36)
+  child.write('CID=89abcdef\nparentCID=01234567\nparentFileNameHint="disk0.vmdk"\ncreateType="monolithicSparse"\nRW 1 SPARSE "disk0-000001.vmdk"\n',512)
+  await writeFile(join(dir,'disk0-000001.vmdk'),child)
+  const job=JSON.stringify({...env,id,vmx,guardVerified:true,state:'generated',started:false,accountAlert:false})
+  await writeFile(join(root,id+'.json'),job)
+  const binding={id,jobSha256:digest(job),vmxSha256:digest(config),baseSha256:digest(base),firstSector:digest(data)}
+  const pin={...env,binding,file,outputRoot:root,allowCreate:false,sha256:digest(data),fileIdentity:await fileIdentity(file)}
+  const ctx={caseId:'test',workRoot,evidencePaths:[file],evidenceHashes:[null],evidenceIdentities:[pin.fileIdentity],
+    settings:{vm:{protectedSources:[pin],verifier:{file,sha256:digest(data)}}}}
+  const api=createVmApi({environment:async()=>env,invoke:()=>assert.fail('preflight started a program')})
+  const check=()=>api.vm('preflight',{disks:[[0]]},ctx)
+  process.env.APPDATA=root
+  try{
+    const missing=await check()
+    assert.equal(missing.ready,false)
+    assert.equal(missing.chainChecked,false)
+    assert.deepEqual(missing.blockers,['VM_MOUNT_OFFLINE'])
+    await writeFile(raw,Buffer.alloc(512,3))
+    assert.deepEqual((await check()).blockers,['VM_PROTECTED_CHAIN_CHANGED'])
+    await writeFile(raw,data)
+    const recovered=await check()
+    assert.ok(recovered.ready&&recovered.chainChecked&&recovered.vmId===id&&recovered.directReadOnly)
+    await writeFile(join(dir,'vm.vmx.lck'),'busy')
+    assert.deepEqual((await check()).blockers,['VM_ALREADY_ACTIVE'])
+    await writeFile(vmx,config+'\n')
+    assert.deepEqual((await check()).blockers,['VM_PROTECTED_CHAIN_CHANGED'])
+    assert.deepEqual(await readFile(file),data)
+  }finally{if(app===undefined)delete process.env.APPDATA;else process.env.APPDATA=app}
 })

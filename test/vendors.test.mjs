@@ -133,6 +133,48 @@ test('reject changed catalog and never follow redirects with bearer auth',async(
   assert.ok(disposed);
 });
 
+test('LovelyMem requires the v3 handshake before requesting any catalog or case data',async()=>{
+  const id='lovelymem.mcp'
+  const info={name:'lovelymem',version:'3.3.1'}
+  const fake=serverInfo=>{
+    const log=[]
+    return {log,close(){log.push('close')},async send({method}){
+      log.push(method)
+      if(method==='initialize')return {protocolVersion:'2025-06-18',capabilities:{tools:{}},serverInfo}
+      if(method==='tools/list')return {tools:[]}
+    }}
+  }
+  for(const other of [undefined,{}, {...info,version:'2.5.0'}, {...info,version:'3.3.1 extra'},
+    {...info,name:'lovelyspark'}, {...info,version:'4.0.0'}]){
+    const channel=fake(other)
+    await assert.rejects(connectMcp(channel,undefined,id),{code:'lovelymem_mismatch'})
+    assert.deepEqual(channel.log,['initialize','close'])
+  }
+  const wrong=fake(info)
+  await assert.rejects(connectMcp(wrong,undefined,id,'3.2.0'),{code:'lovelymem_mismatch'})
+  assert.deepEqual(wrong.log,['initialize','close'])
+  const good=fake(info),connection=await connectMcp(good,undefined,id,'3.3.1')
+  assert.deepEqual(connection.info,info)
+  await connection.close()
+  assert.deepEqual(good.log,['initialize','notifications/initialized','tools/list','close'])
+})
+
+test('LovelyMem binding checks the full Windows executable path and version without exposing either path',async()=>{
+  const {checkMemoryOwner}=await import('../lib/vendors/transport.js')
+  const {pathsFor}=await import('../lib/vendors/cli.js')
+  const path='C:/Programs/内存工具/lovelymem.v3.exe'
+  const exe={image:path.replaceAll('/','\\').toUpperCase(),version:'3.3.1.0'}
+  assert.equal(pathsFor({settings:{vendors:{paths:{lovelymem:path}}}}).lovelymem,path)
+  assert.equal(checkMemoryOwner(path,exe),'3.3.1')
+  for(const other of [{...exe,image:'C:/Programs/old/lovelymem.v3.exe'},{...exe,version:'2.5.0'},
+    {...exe,image:'D:/Programs/内存工具/lovelymem.v3.exe'},{...exe,version:'3'},{}]){
+    assert.throws(()=>checkMemoryOwner(path,other),e=>e.code==='lovelymem_mismatch'&&!e.message.includes('Programs'))
+  }
+  for(const invalid of ['lovelymem.v3.exe','',false,'//example.invalid/public/abc.exe','C:/test.cmd']){
+    assert.throws(()=>checkMemoryOwner(invalid,{...exe,image:invalid}),{code:'lovelymem_mismatch'})
+  }
+})
+
 test('LovelyMem 3.3 receipts preserve completeness, reject stale generations, foreign paths and job IDs',()=>{
  const image=join(tmpdir(),'sample.raw')
  const subject={image,generation:6}
@@ -244,4 +286,65 @@ test('MYOS single-material overview excludes the case tree and validates the exa
    assert.throws(()=>partitionStatistics({datas:[source.datas[1],extra]}))
  const changed=structuredClone(source);changed.datas[1].datas[0][0]='other'
  assert.throws(()=>validateOverview(response,scope,changed))
+})
+
+test('GES refreshes a single verified open case by exact number and original absolute image, never by display name or stale port',async()=>{
+ const {resolveGesUrl}=await import('../lib/vendors/ges-path.js')
+ const file=join(tmpdir(),'case-001','disk.E01')
+ const pin={file,gesCid:1,gesEid:4,gesCaseNumber:'LAB-100',gesUrl:'http://127.0.0.1:6250'}
+ const entry={case_number:pin.gesCaseNumber,name:'same',availability:{state:'open',verified:true},
+  evidences:[{image_path:file}],ges_url:'http://127.0.0.1:7628'}
+ const response=(...cases)=>({cases,offset:0,limit:0,returned:cases.length,total:cases.length,source_complete:true,next_offset:null})
+ let calls=0
+ const read=async (...args)=>{
+  calls++
+  assert.deepEqual(args,['case','ls','--offset','0','--limit','0','--json'])
+  return JSON.stringify(response({...entry,case_number:'LAB-101',ges_url:pin.gesUrl},entry))
+ }
+ assert.equal(await resolveGesUrl(pin,[file],read),entry.ges_url)
+ entry.ges_url='http://127.0.0.1:6882/'
+ assert.equal(await resolveGesUrl(pin,[file],read),entry.ges_url)
+ assert.equal(await resolveGesUrl({gesUrl:pin.gesUrl},[file],read),pin.gesUrl)
+ assert.equal(calls,2)
+ for(const fields of [{gesCaseNumber:''},{gesCaseNumber:' LAB-100'},{gesCaseNumber:1},{gesEid:0},{file:join(tmpdir(),'disk.E01')}])
+  await assert.rejects(resolveGesUrl({...pin,...fields},[file],read),/GoldenEyes/)
+ assert.equal(calls,2)
+ const match=(doc)=>resolveGesUrl(pin,[file],async()=>JSON.stringify(doc))
+ for(const changed of [
+  {case_number:'lab-100'},{availability:{state:'open',verified:false}},{availability:{state:'closed',verified:true}},
+  {evidences:[{image_path:join(tmpdir(),'case-002','disk.E01')}]},{evidences:[{image_path:file},{image_path:file}]},
+  {evidences:[]},{ges_url:'http://127.0.0.1:65536'},{ges_url:'http://localhost:8080'},
+  {ges_url:'http://127.0.0.1:80/?q=x'},{ges_url:'http://127.0.0.1:80@192.0.2.1'},{ges_url:'http://192.0.2.1:8080'}
+ ])await assert.rejects(match(response({...entry,...changed})),/GoldenEyes/)
+ for(const doc of [response(entry,entry),response(),{...response(entry),source_complete:false},
+  {...response(entry),next_offset:1},{...response(entry),discovery:{degraded:true}},{...response(entry),total:2},{...response(entry),offset:1}])
+  await assert.rejects(match(doc),/GoldenEyes/)
+ await assert.rejects(resolveGesUrl(pin,[file],async()=>{throw Error('offline')}),/offline/)
+ await assert.rejects(resolveGesUrl({gesUrl:'http://127.0.0.1:65536'},[file],read),/GoldenEyes/)
+})
+
+test('only a separately pinned GES image can follow metadata-only VM verification, without promoting a historical hash',async()=>{
+ const {gesBinding}=await import('../lib/vendors/ges-path.js')
+ const file=join(tmpdir(),'case-001','disk.E01'),key='v1:1:2:3:4:5:6'
+ const profile={file,sha256:'b'.repeat(64),fileIdentity:key,binding:{id:'isolated'}}
+ const p={file,sha256:profile.sha256,gesCid:1,gesEid:4,gesCaseNumber:'LAB-100',gesFileIdentity:key,myosCaseId:'other'}
+ const ctx={caseId:'test',evidencePaths:[file],evidenceHashes:[null],evidenceIdentities:[key],
+  settings:{vm:{protectedSources:[profile]},vendors:{subjects:[p]}}}
+ const pick=()=>gesBinding(ctx)
+ assert.deepEqual(pick(),{file,gesCid:1,gesEid:4,gesCaseNumber:'LAB-100'})
+ for(const fields of [{gesCaseNumber:null},{gesFileIdentity:null},{sha256:'x'.repeat(64)},
+  {file:join(tmpdir(),'other','disk.E01')},{gesFileIdentity:'v1:1:2:3:4:5:7'}]){
+  ctx.settings.vendors.subjects=[{...p,...fields}];assert.deepEqual(pick(),{})
+ }
+ ctx.settings.vendors.subjects=[p,p]
+ assert.throws(pick,/Ambiguous/)
+ ctx.settings.vendors.subjects=[p]
+ assert.deepEqual(gesBinding({...ctx,evidenceHashes:['e'.repeat(64)]}),{})
+ assert.throws(()=>gesBinding({...ctx,evidenceIdentities:['v1:1:2:3:4:5:7']}),/IDENTITY/)
+ ctx.settings.vm.protectedSources=[]
+ assert.deepEqual(pick(),{})
+ ctx.settings.vm.protectedSources=[profile]
+ assert.equal(gesBinding({...ctx,evidenceHashes:[p.sha256],evidenceIdentities:[null]}),p)
+ ctx.settings.vendors.bindings={test:{}}
+ assert.deepEqual(pick(),{})
 })

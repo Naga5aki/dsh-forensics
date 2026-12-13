@@ -1,6 +1,6 @@
 {
   "name": "dsh-forensics",
-  "version": "0.1.1",
+  "version": "0.1.7",
   "type": "module",
   "description": "dsh-forensics 为 DeepSeek Harness 提供本地取证答题、证据复核、个人技能管理及火眼和 VMware 只读仿真。",
   "license": "MIT",

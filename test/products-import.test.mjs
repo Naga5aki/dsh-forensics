@@ -47,6 +47,17 @@ test('product catalog is authenticated, independent of any case and contains con
   }
   assert.deepEqual(counts,{'myos.mcp':8,'honglian.cli':12,'lovelycarve.cli':23,'lovelyspark.mcp':11,'lovelymem.mcp':11})
 })
+test('LovelyMem v3 reports a checked version or a clear mismatch without disclosing process details',()=>{
+  const id='lovelymem.mcp'
+  const row=extra=>productStates({executables:{},virtual:{},backends:[
+    {id,path:'private',state:'schema_verified',serviceVersion:'3.3.1',...extra}
+  ]}).find(p=>p.id===id)
+  assert.deepEqual(row({}),{id,state:'schema_verified',version:'3.3.1'})
+  assert.deepEqual(row({state:'unavailable',reason:'lovelymem_mismatch'}),{id,state:'lovelymem_mismatch'})
+  assert.deepEqual(row({state:'unavailable',reason:'service_offline'}),{id,state:'service_offline'})
+  assert(!JSON.stringify(row({serviceVersion:'3.4.1\nprivate'})).includes('private'))
+})
+
 test('probe distinguishes individual products and does not turn a located executable into a verified service',async()=>{
   const snapshot={backends:[
     {id:'honglian.cli',components:['ges','thunder'],state:'located',thunderState:'service_offline'},

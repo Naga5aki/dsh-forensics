@@ -37,6 +37,8 @@
 - dfir_tools 支持离线分析 LNK、MFT、未压缩 SCCA Prefetch、REGF 主文件基础块及根键。它不解释损坏记录，不跟随快捷方式，也不重放注册表日志。evtx 以独立 Python 解释器调用已安装的 Evtx 模块，限制事件数与输出。
 - 对 Linux 工具和分析脚本，默认使用 kali-linux 中的 bubblewrap。只挂入指定证据文件和只读系统程序，隔离网络与宿主文件，限制时间与进程资源。使用 dfir_artifact write 另存本案 .py，随后 dfir_tools 的 python 动作传 scriptArtifactId。首个命令行参数是容器内文件路径，stdout 保存为产物。原生商业 CLI 和 Windows 解析器运行在当前用户权限下，不具备这一隔离边界。
 - dfir_memory 支持离线内核横幅、Windows 系统信息、进程和网络、Linux 与 macOS 进程查询。缺符号时应保留错误及版本信息。dfir_app 默认查看封装目录，metadata 可只读提取 Android 应用包名、版本和 iOS 主应用 Info.plist 标识。dfir_archive 的 metadata 统计 ZIP 中央目录普通文件，不释放内容。雷电 APPAnalysis 可查询绑定 APK 的静态详情、清单权限和第三方组件。包名、版本名称和声明权限数可与 AAPT 交叉核对。未开通动态设备操作。
+- dfir_app 单次选择一个读取方式。components 读取 APK 中的明确版本声明和常规 DEX 类定义。versionEntry 只接受单条 META-INF/*.version，7-Zip 将字节写入管道。verifyDex 在同一只读隔离环境中使用 baksmali 独立枚举类。两者返回的类名摘要按文件比较。版本声明数量不代表 SDK 数量。
+- MYOS 手机引用使用 statistics.counts 中的已核对计数。LovelyMem 的 linux.ir 仅可读取本会话固定 pslist 任务返回的 /processes。分页结束前不能将已读条数视为总数。复核助手不能提交 StarMem 任务。
 - 旧插件案件不自动迁移。跨进程并发写同一案件、账本断尾自动修复、快照回滚及通用扩展 MCP 均不属于当前已验收能力。保持单一 DSH 宿主写入。已有账本损坏会停止读取，不静默跳过。
 
 
